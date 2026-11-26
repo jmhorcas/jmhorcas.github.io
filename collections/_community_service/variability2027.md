@@ -1,0 +1,9 @@
+---
+title: "Publicity & Social Media Chair"
+date: 2027-10-02
+venue: 2nd International Conference on Software and Systems Reuse, Product Lines, and Configuration (VARIABILITY)
+address: 
+  en: Budapest, Hungary
+  es: Budapest, Hungría
+website: https://conf.researchr.org/home/variability-2027
+---
