@@ -48,6 +48,6 @@ defaults:
       layout: "default"
 
 scholar:
-  citations: 905
-  h_index: 17
-  i10_index: 31
+  citations: 939
+  h_index: 18
+  i10_index: 33

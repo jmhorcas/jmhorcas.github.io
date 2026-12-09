@@ -1,5 +1,5 @@
 ---
-title: "Publicity & Social Media Chair"
+title: "Publicity & Social Media Co-Chair"
 date: 2027-10-02
 venue: 2nd International Conference on Software and Systems Reuse, Product Lines, and Configuration (VARIABILITY 2027)
 address: 
