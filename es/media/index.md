@@ -1,5 +1,5 @@
 ---
-layout: media
-title: Divulgación
-lang: es
+layout: collection
+section: media
+title: "Divulgación"
 ---

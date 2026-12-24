@@ -1,0 +1,32 @@
+// Colour names are quoted because Sass would turn them into real colours (yellow -> #ff0).
+// Colour of each category, shared by the filters and the timeline dots
+$categories: (
+    international: "blue",
+    national: "pink",
+    regional: "green",
+    journal: "pink",
+    conference: "blue",
+    international-conference: "blue",
+    national-conference: "orange",
+    workshop: "green",
+    other: "yellow",
+    phd: "yellow",
+    tfm: "green",
+    tfg: "blue",
+    higher_education: "slate",
+    technical_course: "green",
+    training_course: "blue",
+    seminar: "yellow"
+);
+
+@each $category, $color in $categories {
+    .cat-#{$category} { --category: var(--cat-#{$color}); }
+}
+
+.dot {
+    flex: none;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--category, var(--accent));
+}

@@ -1,0 +1,80 @@
+.hero {
+    max-width: 46rem;
+    font-size: 1.05rem;
+
+    .social-links { padding-left: 0; }
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin: 2.5rem 0;
+
+    @media (min-width: $bp-tablet) { grid-template-columns: repeat(5, 1fr); }
+
+    // With an odd number of items, the last one fills the row on phones
+    @media (max-width: $bp-tablet - 1px) {
+        &__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column-reverse; // number first, label below
+        padding: 1rem 1.15rem;
+        border-radius: var(--radius);
+        background: var(--surface-2);
+    }
+
+    dt { color: var(--text-muted); font-size: 0.875rem; }
+
+    dd {
+        margin: 0;
+        color: var(--text-strong);
+        font-family: var(--font-mono);
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+}
+
+.section-title { margin: 0 0 1rem; font-size: 1.4rem; }
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-strong);
+    font-weight: 500;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+
+    &__icon {
+        display: inline-flex;
+        padding: 0.55rem;
+        border-radius: var(--radius-sm);
+        background: var(--accent-soft);
+        color: var(--accent);
+    }
+
+    &__title { flex: 1; }
+    &__arrow { display: inline-flex; color: var(--text-muted); }
+    &:hover &__arrow { color: var(--accent); }
+}

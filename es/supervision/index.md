@@ -1,5 +1,5 @@
 ---
-layout: supervision
+layout: collection
+section: supervision
 title: "Dirección Académica"
-lang: es
 ---

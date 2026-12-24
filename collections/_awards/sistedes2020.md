@@ -1,5 +1,5 @@
 ---
-title: "Premio Nacional SISTEDES a la mejor Tesis Doctoral"
+title: "Premio Nacional SISTEDES a la mejor Tesis Doctoral 2020"
 work: "WeaFQAs: A software product line approach for customizing and weaving efficient functional quality attributes"
 entity: Sociedad de Ingeniería de Software y Tecnologías de Desarrollo de Software (SISTEDES)
 handle: https://hdl.handle.net/10630/17231

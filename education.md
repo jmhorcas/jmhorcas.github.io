@@ -1,6 +1,6 @@
 ---
-layout: education
+layout: collection
+section: education
 title: "Education"
-lang: en
 permalink: /education/
 ---

@@ -1,0 +1,44 @@
+{%- comment -%} Dialog with the full details of a publication. Params: pub {%- endcomment -%}
+{% assign t = site.data.i18n %}
+{% assign pub = include.pub %}
+{% assign labels = site.data.publication_labels[page.lang] %}
+{% assign fields = "title,author,journal,booktitle,volume,number,pages,year,month,address,publisher,jcr,icore,calification,awards,notes,doi,handle,abstract,keywords" | split: "," %}
+{% capture dialog_body %}
+    <dl class="fields">
+      {% for field in fields %}
+        {% assign value = pub[field] %}
+        {% unless value %}{% continue %}{% endunless %}
+        {% if field == "handle" and pub.doi %}{% continue %}{% endif %}
+        <dt>{{ labels[field] | default: field }}</dt>
+        <dd>
+          {%- case field -%}
+            {%- when "author" -%}{%- include people.html names=value separator=" and " -%}
+            {%- when "month" -%}{%- assign month_index = pub.date | date: "%-m" | minus: 1 -%}{{ t.months_long[page.lang][month_index] }}
+            {%- when "pages" -%}{{ value | replace: "--", "–" }}
+            {%- when "doi" -%}<a href="https://doi.org/{{ value }}" target="_blank" rel="noopener">{{ value }}</a>
+            {%- when "handle" -%}<a href="{{ value }}" target="_blank" rel="noopener">{{ value }}</a>
+            {%- else -%}{% include publications/text.html value=value %}
+          {%- endcase -%}
+        </dd>
+      {% endfor %}
+      <dt>{{ t.reference[page.lang] }}</dt>
+      <dd data-reference>
+        {%- capture reference %}
+        {{ pub.author | replace: " and ", ", " }}. {% include publications/text.html value=pub.title %}.
+        {% if pub.journal %}{% include publications/text.html value=pub.journal %}, {% elsif pub.booktitle %}{% include publications/text.html value=pub.booktitle %}, {% endif %}{{ pub.year }}.
+        {% if pub.volume %}{{ pub.volume }}{% if pub.number %}({{ pub.number }}){% endif %}{% if pub.pages %}:{% else %}.{% endif %}{% endif %}
+        {% if pub.pages %}{{ pub.pages | replace: "--", "-" }}.{% endif %}
+        {% if pub.address %}{{ pub.address }}.{% endif %}
+        {% if pub.doi %}https://doi.org/{{ pub.doi }}{% elsif pub.handle %}{{ pub.handle }}{% endif %}
+        {% endcapture -%}
+        {{ reference | strip | normalize_whitespace }}
+      </dd>
+    </dl>
+{% endcapture %}
+{% capture dialog_footer %}
+    <button class="button" type="button" data-copy="reference">{% include icon.html name="quote" %} {{ t.copy_reference[page.lang] }}</button>
+    <button class="button" type="button" data-copy="bibtex" data-key="{{ pub.ID }}">{% include icon.html name="copy" %} {{ t.copy_bibtex[page.lang] }}</button>
+{% endcapture %}
+{% assign dialog_id = pub.ID | prepend: "pub-" %}
+{% assign dialog_title = t.publications_details[page.lang] %}
+{% include dialog.html id=dialog_id title=dialog_title body=dialog_body footer=dialog_footer %}

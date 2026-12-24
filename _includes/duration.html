@@ -1,0 +1,14 @@
+{%- comment -%} Human readable time between two dates. Params: start, end {%- endcomment -%}
+{%- assign t = site.data.i18n -%}
+{%- assign end_date = include.end | default: site.time -%}
+{%- assign start_months = include.start | date: "%Y" | times: 12 | plus: 0 -%}
+{%- assign start_month = include.start | date: "%-m" | plus: 0 -%}
+{%- assign end_months = end_date | date: "%Y" | times: 12 | plus: 0 -%}
+{%- assign end_month = end_date | date: "%-m" | plus: 0 -%}
+{%- assign total = end_months | plus: end_month | minus: start_months | minus: start_month -%}
+{%- assign years = total | divided_by: 12 -%}
+{%- assign months = total | modulo: 12 -%}
+{%- if total < 1 -%}{{ t.less_than_a_month[page.lang] }}{%- endif -%}
+{%- if years > 0 -%}{{ years }} {% if years == 1 %}{{ t.year[page.lang] }}{% else %}{{ t.years[page.lang] }}{% endif %}{%- endif -%}
+{%- if years > 0 and months > 0 %} {{ t.and[page.lang] }} {% endif -%}
+{%- if months > 0 -%}{{ months }} {% if months == 1 %}{{ t.month[page.lang] }}{% else %}{{ t.months[page.lang] }}{% endif %}{%- endif -%}

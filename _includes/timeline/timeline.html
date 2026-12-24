@@ -1,0 +1,33 @@
+{%- comment -%} Items grouped by year. Params: items (newest first), section {%- endcomment -%}
+{% assign t = site.data.i18n %}
+{% assign all_years = "" | split: "" %}
+{% for item in include.items %}
+  {% assign item_date = item.start_date | default: item.date %}
+  {% assign item_year = item.year | default: nil %}
+  {% unless item_year %}{% assign item_year = item_date | date: "%Y" %}{% endunless %}
+  {% assign all_years = all_years | push: item_year %}
+{% endfor %}
+{% assign sorted_years = all_years | uniq | sort | reverse %}
+
+<div class="timeline">
+  {% for year in sorted_years %}
+  <section class="timeline__year">
+    <h2 class="timeline__year-label">{{ year }}</h2>
+    {% for item in include.items %}
+      {% if all_years[forloop.index0] == year %}
+        {% include timeline/item.html item=item section=include.section %}
+      {% endif %}
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+
+<dialog id="image-dialog" class="image-dialog" aria-label="{{ t.enlarge_image[page.lang] }}">
+  <img src="data:," alt="">
+  <button class="control" type="button" data-close-dialog aria-label="{{ t.close[page.lang] }}">{% include icon.html name="x" %}</button>
+</dialog>
+<div id="toast" class="toast" role="status"
+     data-bib="{{ '/assets/bib/publications.bib' | relative_url }}"
+     data-reference="{{ t.reference_copied[page.lang] }}"
+     data-bibtex="{{ t.bibtex_copied[page.lang] }}"
+     data-error="{{ t.copy_failed[page.lang] }}"></div>

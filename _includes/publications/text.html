@@ -1,0 +1,3 @@
+{%- comment -%} Print a BibTeX value without its protective braces. Params: value {%- endcomment -%}
+{%- assign open_brace = "{" -%}{%- assign close_brace = "}" -%}
+{{- include.value | remove: open_brace | remove: close_brace -}}

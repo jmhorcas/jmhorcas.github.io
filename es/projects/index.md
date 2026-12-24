@@ -1,5 +1,5 @@
 ---
-layout: projects
+layout: collection
+section: projects
 title: "Proyectos"
-lang: es
 ---

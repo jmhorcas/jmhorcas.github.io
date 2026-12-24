@@ -1,0 +1,15 @@
+{%- comment -%}
+  Localized date. Params:
+    value: the date
+    day:   true to include the day
+    full:  true to write the whole month name (dialogs); abbreviated by default (timelines)
+{%- endcomment -%}
+{%- assign month_index = include.value | date: "%-m" | minus: 1 -%}
+{%- assign date_separator = " " -%}
+{%- if include.full -%}
+  {%- assign month_name = site.data.i18n.months_long[page.lang][month_index] -%}
+  {%- if page.lang == "es" -%}{%- assign date_separator = " de " -%}{%- endif -%}
+{%- else -%}
+  {%- assign month_name = site.data.i18n.months_short[page.lang][month_index] -%}
+{%- endif -%}
+<time datetime="{{ include.value | date: '%Y-%m-%d' }}">{% if include.day %}{{ include.value | date: "%-d" }}{{ date_separator }}{% endif %}{{ month_name }}{{ date_separator }}{{ include.value | date: "%Y" }}</time>

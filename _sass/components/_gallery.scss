@@ -1,0 +1,60 @@
+.gallery {
+    position: relative;
+    flex: none;
+    align-self: flex-start;
+    width: 100%;
+    max-width: 24rem;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+
+    @media (min-width: $bp-tablet) { width: 15.5rem; }
+
+    &__track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar { display: none; }
+    }
+
+    &__slide {
+        flex: 0 0 100%;
+        position: relative;
+        padding: 0;
+        border: 0;
+        background: none;
+        scroll-snap-align: start;
+
+        &--zoom { cursor: zoom-in; }
+        &:focus-visible { outline-offset: -3px; }
+        img { display: block; width: 100%; border-radius: var(--radius-sm); }
+
+        // The first image sets the height of the gallery; the others fit inside it
+        &:not(:first-child) img {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    &__arrow {
+        position: absolute;
+        top: calc(50% - 1.1rem);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.2rem;
+        height: 2.2rem;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+
+        &:hover { background: rgba(0, 0, 0, 0.8); }
+        &--prev { left: 0.4rem; }
+        &--next { right: 0.4rem; }
+    }
+}

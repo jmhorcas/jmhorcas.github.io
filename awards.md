@@ -1,6 +1,6 @@
 ---
-layout: awards
-title: Awards
-lang: en
+layout: collection
+section: awards
+title: "Awards"
 permalink: /awards/
 ---

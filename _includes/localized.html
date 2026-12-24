@@ -1,0 +1,5 @@
+{%- comment -%}
+  Print a value that may be plain text or a map of translations {en: ..., es: ...}.
+  English is the default: it is shown when the translation is missing. Params: value
+{%- endcomment -%}
+{{- include.value[page.lang] | default: include.value.en | default: include.value.es | default: include.value -}}

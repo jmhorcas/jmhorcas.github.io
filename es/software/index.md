@@ -1,5 +1,5 @@
 ---
-layout: software
+layout: collection
+section: software
 title: "Software y Transferencia Tecnológica"
-lang: es
 ---

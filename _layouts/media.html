@@ -1,9 +1,0 @@
----
-layout: default
----
-{% assign collection_name = "media" %}
-{% assign items = site[collection_name] | sort: "date" | reverse %}
-
-<h1 class="prose">{{ page.title }} ({{items.size}})</h1>
-
-{% include timeline.html items=items type="media" %}

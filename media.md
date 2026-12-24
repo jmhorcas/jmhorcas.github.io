@@ -1,6 +1,6 @@
 ---
-layout: media
+layout: collection
+section: media
 title: "Media & Outreach"
-lang: en
 permalink: /media/
 ---

@@ -148,6 +148,9 @@ role:
 link:
   en: "Link"
   es: "Enlace"
+download_document:
+  en: "Download document"
+  es: "Descargar documento"
 institutions:
   en: "Institutions"
   es: "Instituciones"
@@ -170,7 +173,7 @@ studies:
   en: "Studies"
   es: "Estudios"
 calification:
-  en: "Calification"
+  en: "Grade"
   es: "Calificación"
 education:
   en: "Education"
@@ -193,3 +196,177 @@ training_courses:
 seminars:
   en: "Workshops, Seminars & Conferences"
   es: "Jornadas, Talleres y Seminarios"
+thesis:
+  en: "PhD Thesis"
+  es: "Tesis Doctoral"
+# Interface
+skip_to_content:
+  en: "Skip to content"
+  es: "Saltar al contenido"
+main_navigation:
+  en: "Main navigation"
+  es: "Navegación principal"
+menu:
+  en: "Menu"
+  es: "Menú"
+more:
+  en: "More"
+  es: "Más"
+toggle_theme:
+  en: "Switch between light and dark theme"
+  es: "Cambiar entre tema claro y oscuro"
+explore_work:
+  en: "Explore my work"
+  es: "Explora mi trabajo"
+filter_by:
+  en: "Filter by category"
+  es: "Filtrar por categoría"
+close:
+  en: "Close"
+  es: "Cerrar"
+previous_image:
+  en: "Previous image"
+  es: "Imagen anterior"
+next_image:
+  en: "Next image"
+  es: "Imagen siguiente"
+enlarge_image:
+  en: "Enlarge image"
+  es: "Ampliar imagen"
+citations:
+  en: "Citations"
+  es: "Citas"
+h_index:
+  en: "h-index"
+  es: "Índice h"
+status:
+  en: "Status"
+  es: "Estado"
+# Dialogs with the details of an item (fields in details.yml)
+projects_details:
+  en: "Project details"
+  es: "Detalles del proyecto"
+awards_details:
+  en: "Award details"
+  es: "Detalles del premio"
+community_service_details:
+  en: "Service details"
+  es: "Detalles del servicio"
+supervision_details:
+  en: "Supervision details"
+  es: "Detalles de la dirección académica"
+education_details:
+  en: "Education details"
+  es: "Detalles de la formación"
+title:
+  en: "Title"
+  es: "Título"
+acronym:
+  en: "Acronym"
+  es: "Acrónimo"
+identifier:
+  en: "Reference"
+  es: "Referencia"
+scope:
+  en: "Scope"
+  es: "Ámbito"
+european:
+  en: "European 🇪🇺"
+  es: "Europeo 🇪🇺"
+description:
+  en: "Description"
+  es: "Descripción"
+framework:
+  en: "Framework"
+  es: "Marco"
+program:
+  en: "Program"
+  es: "Programa"
+subprogram:
+  en: "Subprogram"
+  es: "Subprograma"
+principal_investigators:
+  en: "Principal Investigators"
+  es: "Investigadores Principales"
+award:
+  en: "Award"
+  es: "Premio"
+awarded_work:
+  en: "Awarded work"
+  es: "Trabajo premiado"
+awarded_by:
+  en: "Awarded by"
+  es: "Otorgado por"
+work:
+  en: "Work"
+  es: "Trabajo"
+type:
+  en: "Type"
+  es: "Tipo"
+phd:
+  en: "PhD Dissertation"
+  es: "Tesis Doctoral"
+tfm:
+  en: "Master's Thesis"
+  es: "Trabajo Fin de Máster"
+tfg:
+  en: "Bachelor's Thesis"
+  es: "Trabajo Fin de Grado"
+technical_course:
+  en: "Specialization & Technical Course"
+  es: "Curso de Especialización y Técnico"
+training_course:
+  en: "Doctoral & Research Training"
+  es: "Formación Doctoral y Académica Específica"
+seminar:
+  en: "Workshop, Seminar or Conference"
+  es: "Jornada, Taller o Seminario"
+publications_details:
+  en: "Publication details"
+  es: "Detalles de la publicación"
+reference:
+  en: "Reference"
+  es: "Referencia"
+copy_reference:
+  en: "Copy reference"
+  es: "Copiar referencia"
+copy_bibtex:
+  en: "Copy BibTeX"
+  es: "Copiar BibTeX"
+reference_copied:
+  en: "Reference copied"
+  es: "Referencia copiada"
+bibtex_copied:
+  en: "BibTeX copied"
+  es: "BibTeX copiado"
+copy_failed:
+  en: "Could not copy"
+  es: "No se ha podido copiar"
+explore_bibtexviz:
+  en: "Explore my publications with"
+  es: "Explora mis publicaciones con"
+# Dates
+months_long:
+  en: [January, February, March, April, May, June, July, August, September, October, November, December]
+  es: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+months_short:
+  en: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  es: [ene, feb, mar, abr, may, jun, jul, ago, sep, oct, nov, dic]
+present:
+  en: "Present"
+  es: "Actualidad"
+year:
+  en: "year"
+  es: "año"
+years:
+  en: "years"
+  es: "años"
+month:
+  en: "month"
+  es: "mes"
+and:
+  en: "and"
+  es: "y"
+less_than_a_month:
+  en: "less than 1 month"
+  es: "menos de 1 mes"

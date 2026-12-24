@@ -1,0 +1,14 @@
+{%- comment -%} Set pub_type for a publication. Params: pub {%- endcomment -%}
+{%- assign pub_type = "other" -%}
+{%- assign venue_name = include.pub.booktitle | downcase -%}
+{%- if include.pub.journal -%}
+  {%- assign pub_type = "journal" -%}
+{%- elsif include.pub.booktitle -%}
+  {%- if include.pub.scope == "national" -%}
+    {%- assign pub_type = "national-conference" -%}
+  {%- elsif venue_name contains "workshop" -%}
+    {%- assign pub_type = "workshop" -%}
+  {%- else -%}
+    {%- assign pub_type = "international-conference" -%}
+  {%- endif -%}
+{%- endif -%}

@@ -9,6 +9,7 @@ address:
   en: A Coruña, Spain
   es: A Coruña, España
 icon: 💻
+doi: https://doi.org/10.1145/3748269.3748486
 images:
   - "/assets/img/media/splc2025_uvengine.png"
 description: 

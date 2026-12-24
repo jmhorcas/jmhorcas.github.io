@@ -9,6 +9,7 @@ address:
   en: Leicester, UK (virtual)
   es: Leicester, Reino Unido (virtual)
 icon: 📃🏆
+doi: https://doi.org/10.1145/3461001.3471146
 images:
   - "/assets/img/media/splc2021_mcts.png"
 description: 

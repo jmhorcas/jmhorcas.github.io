@@ -1,0 +1,30 @@
+{%- comment -%}
+  Image carousel (CSS scroll snap). Uses the WebP versions made by scripts/optimize_images.sh
+  and falls back to the original file. Params:
+    images: list of paths
+    title:  alternative text
+    url:    optional; the images link to it instead of being enlarged
+{%- endcomment -%}
+<div class="gallery">
+  <div class="gallery__track">
+    {% for image in include.images %}
+      {% assign thumb = image | replace_first: "/assets/img/", "/assets/img/generated/thumb/" | append: ".webp" %}
+      {% assign large = image | replace_first: "/assets/img/", "/assets/img/generated/large/" | append: ".webp" %}
+      {% assign generated = site.static_files | where: "path", thumb | first %}
+      {% unless generated %}{% assign thumb = image %}{% assign large = image %}{% endunless %}
+      {% if include.url %}
+      <a class="gallery__slide" href="{{ include.url }}" target="_blank" rel="noopener">
+        <img src="{{ thumb | relative_url }}" alt="{{ include.title | escape }}" loading="lazy" decoding="async">
+      </a>
+      {% else %}
+      <button class="gallery__slide gallery__slide--zoom" type="button" data-image="{{ large | relative_url }}" aria-label="{{ site.data.i18n.enlarge_image[page.lang] }}">
+        <img src="{{ thumb | relative_url }}" alt="{{ include.title | escape }}" loading="lazy" decoding="async">
+      </button>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% if include.images.size > 1 %}
+  <button class="gallery__arrow gallery__arrow--prev" type="button" data-slide="-1" aria-label="{{ site.data.i18n.previous_image[page.lang] }}">{% include icon.html name="chevron-left" %}</button>
+  <button class="gallery__arrow gallery__arrow--next" type="button" data-slide="1" aria-label="{{ site.data.i18n.next_image[page.lang] }}">{% include icon.html name="chevron-right" %}</button>
+  {% endif %}
+</div>

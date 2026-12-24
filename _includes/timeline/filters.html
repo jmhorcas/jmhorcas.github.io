@@ -1,0 +1,23 @@
+{%- comment -%} Category filters, defined in _data/filters.yml. Params: section {%- endcomment -%}
+{% assign t = site.data.i18n %}
+{% assign groups = site.data.filters[include.section] %}
+{% if groups %}
+<div class="filters" id="filters">
+  {% for group in groups %}
+  <fieldset class="filter-group{% if group.parent %} filter-group--child{% endif %}"{% if group.parent %} data-parent="{{ group.parent }}" hidden{% endif %}>
+    <legend class="visually-hidden">{{ t.filter_by[page.lang] }}</legend>
+    <label class="filter">
+      <input type="radio" name="filter-{{ forloop.index }}" value="{{ group.parent | default: 'all' }}" checked>
+      <span class="filter__label">{{ t.all[page.lang] }} <span class="filter__count"></span></span>
+    </label>
+    {% assign group_name = forloop.index %}
+    {% for option in group.options %}
+    <label class="filter">
+      <input type="radio" name="filter-{{ group_name }}" value="{{ option.value }}">
+      <span class="filter__label">{% if option.dot %}<span class="dot cat-{{ option.value }}"></span>{% endif %}{{ t[option.label][page.lang] }} <span class="filter__count"></span></span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+</div>
+{% endif %}

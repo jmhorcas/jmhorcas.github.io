@@ -1,0 +1,17 @@
+{%- comment -%}
+  Set the counters used in the home and resume pages: total_pubs, journal_count, national_count,
+  international_with_workshops, projects_count, tfms_count and tfgs_count.
+{%- endcomment -%}
+{%- assign total_pubs = site.data.publications | size -%}
+{%- assign journal_count = 0 -%}
+{%- assign national_count = 0 -%}
+{%- for pub in site.data.publications -%}
+  {%- include publications/type.html pub=pub -%}
+  {%- if pub_type == "journal" -%}{%- assign journal_count = journal_count | plus: 1 -%}
+  {%- elsif pub_type == "national-conference" -%}{%- assign national_count = national_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign international_with_workshops = total_pubs | minus: journal_count | minus: national_count -%}
+{%- assign projects_count = site.projects | size -%}
+{%- assign tfms_count = site.supervision | where: "type", "tfm" | size -%}
+{%- assign tfgs_count = site.supervision | where: "type", "tfg" | size -%}

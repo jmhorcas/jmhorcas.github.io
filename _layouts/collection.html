@@ -1,0 +1,20 @@
+---
+layout: default
+raw: true
+---
+{% comment %}
+  Timeline page. Front matter:
+    section: name of the collection, or "publications" (data comes from _data/publications.json)
+{% endcomment %}
+{% if page.section == "publications" %}
+  {% assign items = site.data.publications %}
+{% else %}
+  {% assign items = site[page.section] %}
+{% endif %}
+{% assign items = items | sort: "date" | reverse %}
+
+<h1 class="page-title">{{ page.title }} <span class="count">{{ items.size }}</span></h1>
+{{ content }}
+{% include timeline/filters.html section=page.section %}
+{% include timeline/timeline.html items=items section=page.section %}
+<script type="module" src="{{ '/assets/js/timeline.js' | relative_url }}"></script>

@@ -1,71 +1,90 @@
-# Personal Portfolio Website
+# jmhorcas.github.io
 
-A clean, minimalist, and bilingual personal website built with Jekyll and hosted on GitHub Pages. 
+Personal academic website of José Miguel Horcas. Bilingual (English at `/`, Spanish at `/es/`),
+built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages.
 
-This site is structured to separate content from design, using Markdown for posts and Jekyll Collections for managing projects and publications independently.
+## Local development
 
----
+```bash
+bundle install             # first time only
+bundle exec jekyll serve   # http://127.0.0.1:4000
+```
 
-## 🌍 Language Support
-The site is primarily in English, with a full Spanish version accessible via a language toggle.
-- English (Default): Accessible at the root URL.
-- Spanish: Accessible under the /es/ directory.
+Check the result before pushing (GitHub Actions runs the same check):
 
----
+```bash
+bundle exec jekyll build && python3 scripts/check_site.py
+```
 
-## 🛠 Project Structure
-To maintain a clean workflow, the project follows the standard Jekyll directory structure:
+Pushing to `main` publishes the site.
 
-* _layouts/: Contains the default.html master template.
-* _projects/ & _projects_es/: Markdown files for projects (English and Spanish).
-* _publications/ & _publications_es/: Markdown files for publications (English and Spanish).
-* _data/: Contains i18n.yml for UI translations (navigation, buttons).
-* assets/: Custom CSS, JavaScript, and images.
-* es/: Contains the main index and listing pages for the Spanish version.
+## Common tasks
 
----
+| I want to... | Do this |
+| --- | --- |
+| Add an award, project, software, course... | Create a `.md` file in `collections/_<section>/`, copying an existing one as a template |
+| Add a publication | Edit `assets/bib/publications.bib`; GitHub Actions regenerates `_data/publications.json` |
+| Add an image | Save it in `assets/img/<section>/` and run `scripts/optimize_images.sh` (needs ImageMagick) |
+| Change a text of the interface | `_data/i18n.yml` |
+| Change the menu or the home cards | `_data/navigation.yml` |
+| Change the filters of a section | `_data/filters.yml` |
+| Change the fields shown when opening an item | `_data/details.yml` |
+| Change profile links | `_data/social.yml` |
+| Update citations and h-index | `scholar` in `_config.yml` |
+| Change colours, fonts or sizes | `_sass/base/_tokens.scss` |
+| Change the colour of a category | `_sass/components/_categories.scss` |
 
-## 🚀 Local Development
+### Item fields
 
-To run this site on your machine and preview changes in real-time, you need Ruby installed.
+All fields are optional except `title` and `date` (`start_date` and `end_date` in projects). Any text may
+be a plain value or have one version per language (English is shown if the Spanish one is missing):
 
-### 1. Install Jekyll and Bundler
-Open your terminal and run:
-gem install jekyll bundler
+```yaml
+title:
+  en: "Best Paper Award"
+  es: "Premio al mejor artículo"
+date: 2026-10-01
+doi: 10.1007/978-3-032-40763-4_6      # bare DOI or full URL
+document: /assets/docs/media/file.pdf # downloadable file
+document_label:                       # optional, "Download document" by default
+  en: Download poster
+  es: Descargar póster
+images:
+  - "/assets/img/awards/example.png"  # the original; the optimized version is found automatically
+```
 
-### 2. Install Project Dependencies
-Navigate to the root of the project and run:
-bundle install
+The complete list of supported fields is in `_includes/timeline/item.html`.
 
-### 3. Serve the Website
-Start the local development server:
-bundle exec jekyll serve
+### Add a new section
 
-The site will be live at http://127.0.0.1:4000. The server will automatically watch for file changes and refresh the build.
+1. Declare the collection in `_config.yml` and create `collections/_<section>/`.
+2. Create `<section>.md` and `es/<section>/index.md` with `layout: collection` and `section: <section>`.
+3. Add its name to `_data/i18n.yml` and its entry to `_data/navigation.yml`.
+4. Optionally, add its dialog to `_data/details.yml` (with its title, `<section>_details`, in `_data/i18n.yml`);
+   without it, titles and images link to the `website` of each item. Also add filters to `_data/filters.yml` and its item type to `_includes/timeline/categories.html`.
 
----
+### Regenerate the publications by hand
 
-## Adding New Content
+```bash
+python3 -m venv env && env/bin/pip install -r scripts/requirements.txt
+env/bin/python scripts/bib_to_json.py
+```
 
-### To add a new Project:
-1. Create a new .md file in _projects/ (English) or _projects_es/ (Spanish).
-2. Add the required Front Matter:
----
-layout: default
-title: "Project Name"
-lang: en (or es)
----
+## Structure
 
-### To add a new Publication:
-1. Create a new .md file in _publications/ or _publications_es/.
-2. Include metadata like journal, year, or link in the Front Matter.
+```text
+_config.yml       Site settings and collections
+_data/            Navigation, filters, translations and publications (generated)
+_layouts/         default (page shell), home, collection (every timeline page)
+_includes/        Reusable pieces: header, icons, dates, timeline/, publications/
+_sass/            base/ (tokens, typography) and components/ (one file per component)
+assets/js/        site.js (theme and menus), timeline.js (filters, galleries, dialogs)
+assets/img/       Originals; generated/ holds the optimized versions, do not edit it
+collections/      Content of each section
+es/               Spanish pages
+scripts/          Maintenance scripts (not published)
+```
 
----
-
-## Deployment
-This site is configured for GitHub Actions. Simply push your changes to the main branch, and GitHub will automatically build and deploy the site to your GitHub Pages URL.
-
----
-
-## License
-This project is open-source. Feel free to customize it for your own use.
+Icons come from [Lucide](https://lucide.dev) (ISC License) and are stored in `assets/img/icons.svg`,
+together with the brand logos (`brand-*`) from [Simple Icons](https://simpleicons.org) and Font Awesome Free.
+To add a logo, copy its path into a new `<symbol>` there and use its id as `icon` in `_data/social.yml`.

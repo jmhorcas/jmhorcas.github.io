@@ -1,0 +1,4 @@
+{%- comment -%} Menu entry. Params: section (item of _data/navigation.yml) {%- endcomment -%}
+{%- assign nav_url = include.section.path -%}
+{%- if page.lang == "es" -%}{%- assign nav_url = nav_url | prepend: "/es" -%}{%- endif -%}
+<li><a class="nav-link" href="{{ nav_url | relative_url }}"{% if page.url == nav_url %} aria-current="page"{% endif %}>{% include icon.html name=include.section.icon %}{{ site.data.i18n[include.section.key][page.lang] }}</a></li>

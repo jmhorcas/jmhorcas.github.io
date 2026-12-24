@@ -1,5 +1,5 @@
 ---
-layout: community_service
+layout: collection
+section: community_service
 title: "Servicio a la comunidad"
-lang: es
 ---

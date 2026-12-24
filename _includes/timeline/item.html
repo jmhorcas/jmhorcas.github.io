@@ -1,0 +1,98 @@
+{%- comment -%}
+  One timeline entry. Every field is optional: a row is shown only if the item defines it.
+  Params: item, section
+{%- endcomment -%}
+{% assign t = site.data.i18n %}
+{% assign lang = page.lang %}
+{% assign item = include.item %}
+{% assign section = include.section %}
+{% include timeline/categories.html item=item section=section %}
+{% capture title %}{% include localized.html value=item.title %}{% endcapture %}
+{% if section == "publications" %}{% capture title %}{% include publications/text.html value=title %}{% endcapture %}{% endif %}
+{% assign title = title | strip %}
+{% capture heading %}{% if item.identifier %}{{ item.acronym }} ({{ item.identifier }}){% else %}{{ item.acronym }} {{ title }}{% endif %}{% endcapture %}
+{% assign heading = heading | strip %}
+{% comment %} The title opens a dialog with all the details, or the website in sections without dialog {% endcomment %}
+{% assign dialog_id = nil %}
+{% assign title_url = nil %}
+{% if section == "publications" %}
+  {% assign dialog_id = item.ID | prepend: "pub-" %}
+{% elsif site.data.details[section] %}
+  {% assign dialog_id = item.path | split: "/" | last | remove: ".md" | prepend: "item-" %}
+{% else %}
+  {% assign title_url = item.website %}
+{% endif %}
+
+<article class="entry{% if kind != '' %} cat-{{ kind }}{% endif %}" data-category="{{ categories }}">
+  <div class="entry__main">
+    <div class="entry__header">
+      <h3 class="entry__title">
+        {% if item.icon %}<span class="entry__emoji" aria-hidden="true">{{ item.icon }}</span>{% endif %}
+        {% if dialog_id %}<button type="button" data-open-dialog="{{ dialog_id }}">{{ heading }}</button>{% elsif title_url %}<a href="{{ title_url }}" target="_blank" rel="noopener">{{ heading }}</a>{% else %}{{ heading }}{% endif %}
+      </h3>
+      {% if item.start_date or item.calification or item.hours or item.status or section == "community_service" %}
+      <div class="entry__facts">
+        {% if item.status %}<span class="badge badge--warning">{% include icon.html name="triangle-alert" label="status" %}{% include localized.html value=item.status %}</span>{% endif %}
+        {% if item.start_date %}<span>{% include icon.html name="calendar" label="duration" %}{% include date.html value=item.start_date day=true %} – {% if item.end_date %}{% include date.html value=item.end_date day=true %}{% else %}{{ t.present[lang] }}{% endif %} ({% include duration.html start=item.start_date end=item.end_date %})</span>{% endif %}
+        {% if section == "community_service" %}<span>{% include icon.html name="calendar" label="date" %}{% include date.html value=item.date %}{% if item.address %} · {% include localized.html value=item.address %}{% endif %}</span>{% endif %}
+        {% if item.calification %}<span>{% include icon.html name="graduation-cap" label="calification" %}{% include localized.html value=item.calification %}</span>{% endif %}
+        {% if item.hours %}<span>{% include icon.html name="clock" label="hours" %}{{ item.hours }} {{ t.hours_abrv[lang] }}</span>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% if item.identifier %}<p class="entry__subtitle">{{ title }}</p>{% endif %}
+    {% if item.work %}<p class="entry__subtitle">{% include localized.html value=item.work %}</p>{% endif %}
+
+    <ul class="entry__meta">
+      {% if item.supervisors %}
+        <li>{% include icon.html name="user" label="student" %}{% include people.html names=item.author %}</li>
+        <li>{% include icon.html name="users" label="supervisors" %}{% include people.html names=item.supervisors %}</li>
+      {% elsif item.author %}
+        <li>{% include icon.html name="users" label="authors" %}{% include people.html names=item.author separator=" and " position=true %}</li>
+      {% elsif item.authors %}
+        <li>{% include icon.html name="users" label="authors" %}{% include people.html names=item.authors position=true %}</li>
+      {% endif %}
+
+      {% if item.journal %}
+        <li>{% include icon.html name="book" label="journal" %}{% include publications/text.html value=item.journal %}</li>
+      {% elsif item.booktitle %}
+        <li>{% include icon.html name="book" label="conference" %}{% include publications/text.html value=item.booktitle %}{% if item.track %} · {{ item.track }}{% endif %}</li>
+      {% endif %}
+      {% if item.venue %}<li>{% include icon.html name="book" label="conference" %}{{ item.venue }}</li>{% endif %}
+      {% if item.entity %}<li>{% include icon.html name="landmark" label="institutions" %}{{ item.entity }}</li>{% endif %}
+      {% if item.entity and item.program %}<li>{% include icon.html name="school" label="studies" %}{% include localized.html value=item.program %}</li>{% endif %}
+
+      {% unless section == "projects" or section == "community_service" or section == "education" %}
+        <li>{% include icon.html name="calendar" label="date" %}{% if section == "publications" and item.month == nil %}{{ item.year }}{% else %}{% include date.html value=item.date %}{% endif %}{% if item.address %} · {% include localized.html value=item.address %}{% endif %}</li>
+      {% endunless %}
+
+      {% if item.funds %}<li>{% include icon.html name="coins" label="funds" %}<span data-number="{{ item.funds }}">{{ item.funds }}</span> €</li>{% endif %}
+      {% if item.funding_entity or item.call %}<li>{% include icon.html name="landmark" label="funding_entity" %}{% include localized.html value=item.funding_entity %}{% if item.call %} · {% include localized.html value=item.call %}{% endif %}</li>{% endif %}
+
+      {% if item.ips and item.research_team %}
+        {% capture members %}{{ item.ips }}, {{ item.research_team }}{% endcapture %}
+        <li>{% include icon.html name="users" label="researchers" %}{% include people.html names=members count=true principals=item.ips %}</li>
+      {% endif %}
+      {% if item.working_team and item.working_team != "" %}<li>{% include icon.html name="user-cog" label="working_team" %}{% include people.html names=item.working_team count=true %}</li>{% endif %}
+      {% if item.collaborating_team and item.collaborating_team != "" %}<li>{% include icon.html name="user-cog" label="collaborating_team" %}{% include people.html names=item.collaborating_team count=true %}</li>{% endif %}
+      {% if item.role %}<li>{% include icon.html name="badge-check" label="role" %}{% include localized.html value=item.role %}</li>{% endif %}
+
+      {% if item.doi %}
+        <li>{% include icon.html name="link" label="DOI" %}{% include doi_link.html value=item.doi %}</li>
+      {% elsif item.handle %}
+        <li>{% include icon.html name="link" label="Handle" %}<a href="{{ item.handle }}" target="_blank" rel="noopener">{{ item.handle | remove_first: "https://" }}</a></li>
+      {% endif %}
+      {% if item.document %}<li>{% include icon.html name="download" %}<a href="{{ item.document | relative_url }}" target="_blank" rel="noopener" download>{% if item.document_label %}{% include localized.html value=item.document_label %}{% else %}{{ t.download_document[lang] }}{% endif %} ({{ item.document | split: "." | last | upcase }})</a></li>{% endif %}
+      {% if item.website %}<li>{% include icon.html name="external-link" label="website" %}<a href="{{ item.website }}" target="_blank" rel="noopener">{{ item.website | remove_first: "https://" | remove_first: "http://" }}</a></li>{% endif %}
+      {% if item.register %}<li>{% include icon.html name="tag" label="registered" %}{{ item.register }}</li>{% endif %}
+      {% if section == "publications" and item.awards %}<li>{% include icon.html name="trophy" label="awards" %}<strong>{{ item.awards }}</strong></li>{% endif %}
+    </ul>
+    {% if item.description and item.description != "" %}<p class="entry__description">{% include localized.html value=item.description %}</p>{% endif %}
+  </div>
+  {% if item.images %}{% include timeline/gallery.html images=item.images title=title url=title_url %}{% endif %}
+</article>
+{% if section == "publications" %}
+  {% include publications/dialog.html pub=item %}
+{% elsif dialog_id %}
+  {% include timeline/details.html id=dialog_id item=item section=section %}
+{% endif %}

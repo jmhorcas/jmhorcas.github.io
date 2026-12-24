@@ -1,0 +1,16 @@
+{%- comment -%} Print the value of a field in the details dialog. Params: item, field {%- endcomment -%}
+{%- assign t = site.data.i18n -%}
+{%- assign value = include.item[include.field] -%}
+{%- case include.field -%}
+  {%- when "author", "authors", "supervisors", "ips", "research_team", "working_team", "collaborating_team" -%}
+    {%- include people.html names=value -%}
+  {%- when "scope", "type" -%}{{ t[value][page.lang] | default: value }}
+  {%- when "date" -%}{%- include date.html value=value full=true -%}
+  {%- when "start_date" -%}
+    {%- include date.html value=value day=true full=true %} – {% if include.item.end_date %}{% include date.html value=include.item.end_date day=true full=true %}{% else %}{{ t.present[page.lang] }}{% endif %} ({% include duration.html start=value end=include.item.end_date %})
+  {%- when "funds" -%}<span data-number="{{ value }}">{{ value }}</span> €
+  {%- when "hours" -%}{{ value }} {{ t.hours_abrv[page.lang] }}
+  {%- when "doi" -%}{%- include doi_link.html value=value -%}
+  {%- when "handle", "website" -%}<a href="{{ value }}" target="_blank" rel="noopener">{{ value }}</a>
+  {%- else -%}{%- include localized.html value=value -%}
+{%- endcase -%}

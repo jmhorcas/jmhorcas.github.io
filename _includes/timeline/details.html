@@ -1,0 +1,14 @@
+{%- comment -%} Dialog with all the details of an item, see _data/details.yml. Params: id, item, section {%- endcomment -%}
+{% capture details_key %}{{ include.section }}_details{% endcapture %}
+{% assign dialog_title = site.data.i18n[details_key][page.lang] %}
+{% capture dialog_body %}
+<dl class="fields">
+  {% for detail in site.data.details[include.section] %}
+    {% assign value = include.item[detail.field] %}
+    {% if value == nil or value == "" %}{% continue %}{% endif %}
+    <dt>{{ site.data.i18n[detail.label][page.lang] | default: detail.label }}</dt>
+    <dd>{% include timeline/field.html item=include.item field=detail.field %}</dd>
+  {% endfor %}
+</dl>
+{% endcapture %}
+{% include dialog.html id=include.id title=dialog_title body=dialog_body %}

@@ -1,0 +1,11 @@
+{%- comment -%} Dialog window. Params: id, title, body, footer (optional) {%- endcomment -%}
+<dialog id="{{ include.id }}" class="dialog" aria-labelledby="{{ include.id }}-heading">
+  <div class="dialog__header">
+    <h2 id="{{ include.id }}-heading">{{ include.title }}</h2>
+    <button class="control" type="button" data-close-dialog aria-label="{{ site.data.i18n.close[page.lang] }}">{% include icon.html name="x" %}</button>
+  </div>
+  <div class="dialog__body">
+{{ include.body }}
+  </div>
+  {% if include.footer %}<div class="dialog__footer">{{ include.footer }}</div>{% endif %}
+</dialog>

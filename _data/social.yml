@@ -1,0 +1,32 @@
+# Profile links shown on the home page and in the footer, in this order.
+#   icon: symbol id in assets/img/icons.svg (optional; a generic link icon by default)
+
+# Researcher identifier
+- name: ORCID
+  url: https://orcid.org/0000-0002-7771-0575
+  icon: brand-orcid
+
+# Publications and citations: from the most open and used to the subscription databases
+- name: Google Scholar
+  url: https://scholar.google.es/citations?user=BOtUSUwAAAAJ
+  icon: brand-googlescholar
+- name: DBLP
+  url: https://dblp.org/pid/142/9275.html
+  icon: brand-dblp
+- name: Scopus
+  url: https://www.scopus.com/authid/detail.uri?authorId=55947780300
+  icon: brand-scopus
+- name: Web of Science
+  url: https://www.webofscience.com/wos/author/record/R-3564-2018
+  icon: brand-clarivate
+
+# Networks and code
+- name: ResearchGate
+  url: https://www.researchgate.net/profile/Jose-Miguel-Horcas
+  icon: brand-researchgate
+- name: GitHub
+  url: https://github.com/jmhorcas
+  icon: brand-github
+- name: LinkedIn
+  url: https://www.linkedin.com/in/miguelijordan/
+  icon: brand-linkedin

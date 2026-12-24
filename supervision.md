@@ -1,6 +1,6 @@
 ---
-layout: supervision
+layout: collection
+section: supervision
 title: "Academic Supervision"
-lang: en
 permalink: /supervision/
 ---

@@ -1,25 +1,24 @@
 name: Convert BibTeX to JSON
 on:
   push:
+    branches: [main]
     paths:
-      - 'assets/bib/publications.bib' # Se activa solo si cambias el .bib
+      - 'assets/bib/publications.bib'
+      - 'scripts/bib_to_json.py'
 
 permissions:
   contents: write
-  
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Install dependencies
-        run: pip install bibtexparser
-      - name: Run converter
-        run: python bib_to_json.py
+      - run: pip install -r scripts/requirements.txt
+      - run: python scripts/bib_to_json.py
       - name: Commit and push if changed
         run: |
           git config --global user.name 'github-actions[bot]'

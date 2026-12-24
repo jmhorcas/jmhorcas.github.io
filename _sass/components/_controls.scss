@@ -1,0 +1,44 @@
+// Buttons shared by the header, dialogs and galleries
+.control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem; // 44px, comfortable touch target
+    height: 2.75rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+
+    &:hover { background: var(--accent-soft); color: var(--accent); }
+    .icon { font-size: 1.1rem; }
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: border-color 0.15s, color 0.15s;
+
+    &:hover { border-color: var(--accent); color: var(--accent); }
+}
+
+.badge {
+    padding: 0.1rem 0.6rem;
+    border-radius: 1rem;
+    font-weight: 600;
+
+    &--warning { background: var(--warning-soft); color: var(--warning); }
+}

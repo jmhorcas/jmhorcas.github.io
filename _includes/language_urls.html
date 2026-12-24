@@ -1,0 +1,8 @@
+{%- comment -%} Set url_en and url_es: the address of the current page in each language {%- endcomment -%}
+{%- if page.lang == "es" -%}
+  {%- assign url_es = page.url -%}
+  {%- assign url_en = page.url | replace_first: "/es/", "/" -%}
+{%- else -%}
+  {%- assign url_en = page.url -%}
+  {%- assign url_es = page.url | prepend: "/es" -%}
+{%- endif -%}

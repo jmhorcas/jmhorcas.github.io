@@ -1,0 +1,44 @@
+// Long texts written in Markdown (home introduction, resume, thesis)
+.prose {
+    > :first-child { margin-top: 0; }
+
+    h1 { font-size: clamp(1.6rem, 5vw, 2.25rem); margin: 2.5rem 0 1rem; }
+    h2 { font-size: clamp(1.3rem, 4vw, 1.6rem); margin: 2.5rem 0 0.75rem; }
+    h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+    p, ul, ol { margin: 0 0 1.15rem; }
+    ul, ol { padding-left: 1.4rem; }
+    li { margin-bottom: 0.4rem; }
+    li::marker { color: var(--accent); }
+    strong { color: var(--text-strong); font-weight: 600; }
+    a strong { color: inherit; }
+
+    hr {
+        margin: 2.5rem 0;
+        border: 0;
+        border-top: 1px solid var(--border);
+    }
+
+    blockquote {
+        margin: 1.5rem 0;
+        padding: 0.9rem 1.25rem;
+        border-left: 3px solid var(--accent);
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        background: var(--accent-soft);
+
+        p { margin: 0; }
+    }
+
+    table {
+        width: 100%;
+        margin-bottom: 1.5rem;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+    }
+
+    td, th {
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+    }
+}

@@ -1,0 +1,22 @@
+{%- comment -%}
+  Set categories (tokens used by the filters, see _data/filters.yml) and
+  kind (token that gives the item its colour). Params: item, section
+{%- endcomment -%}
+{%- assign kind = "" -%}
+{%- assign categories = "" -%}
+{%- case include.section -%}
+  {%- when "projects" -%}
+    {%- assign kind = include.item.scope | replace: "european", "international" -%}
+    {%- assign categories = kind -%}
+  {%- when "supervision", "education" -%}
+    {%- assign kind = include.item.type -%}
+    {%- assign categories = kind -%}
+  {%- when "publications" -%}
+    {%- include publications/type.html pub=include.item -%}
+    {%- assign kind = pub_type -%}
+    {%- assign categories = kind -%}
+    {%- if include.item.booktitle -%}
+      {%- assign track = include.item.track | default: "main" | downcase | replace: " ", "-" -%}
+      {%- capture categories -%}conference {{ kind }} {{ kind }}-{{ track }}{%- endcapture -%}
+    {%- endif -%}
+{%- endcase -%}

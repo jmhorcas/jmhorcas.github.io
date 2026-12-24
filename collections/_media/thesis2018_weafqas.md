@@ -1,6 +1,7 @@
 ---
 title: 
   en: "Award-Winning PhD Thesis Presentation: SISTEDES 2020"
+  es: "Presentación de la Tesis Doctoral Premiada: SISTEDES 2020"
 venue: "SISTEDES: Sociedad de Ingeniería de Software y Tecnologías de Desarrollo de Software"
 website: https://www.youtube.com/watch?v=Btu-1U3m_Sw
 date: 2021-09-22
@@ -8,6 +9,11 @@ address:
   en: Málaga, Spain
   es: Málaga, España
 icon: 📃🏆
+handle: https://hdl.handle.net/10630/17231
+document: /assets/docs/media/Horcas2018_thesis.pdf
+document_label:
+  en: Download thesis
+  es: Descargar tesis
 images:
   - "/assets/img/media/thesis2018_weafqas.png"
 description: 

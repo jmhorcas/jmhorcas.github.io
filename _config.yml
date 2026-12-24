@@ -1,52 +1,63 @@
 title: José Miguel Horcas Aguilera
 author: José Miguel Horcas
 email: horcas@uma.es
-description: Personal website
+description: >-
+  José Miguel Horcas, Associate Professor at the University of Málaga. Research on
+  Software Product Lines, variability management and configurable systems.
 baseurl: "" # Empty Leave it empty if it's for a github.io domain
 url: "https://jmhorcas.github.io"
 
-# Markdown configuration
 markdown: kramdown
 
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+sass:
+  style: compressed
+
+# Content lives in collections/_<name>/*.md and is rendered in timelines by
+# _layouts/collection.html. Items have no page of their own (output: false).
 collections_dir: collections
 collections:
   projects:
-    output: true
-    permalink: /projects/:path/
-  publications:
-    output: true
-    permalink: /publications/:path/
+    output: false
   awards:
-    output: true
-    permalink: /awards/:path/
+    output: false
   community_service:
-    output: true
-    permalink: /community-service/:path/
+    output: false
   media:
-    output: true
-    permalink: /media/:path/
+    output: false
   software:
-    output: true
-    permalink: /software/:path/
+    output: false
   supervision:
-    output: true
-    permalink: /supervision/:path/
+    output: false
   education:
-    output: true
-    permalink: /education/:path/
+    output: false
 
 defaults:
   - scope:
       path: ""
-      type: "projects"
     values:
-      layout: "default"
+      layout: default
+      lang: en
   - scope:
-      path: ""
-      type: "publications" 
+      path: es
     values:
-      layout: "default"
+      lang: es
 
+# Files that must not be published
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - env
+  - .venv
+  - vendor
+  - node_modules
+
+# Citation metrics (update by hand from Google Scholar)
 scholar:
   citations: 939
   h_index: 18

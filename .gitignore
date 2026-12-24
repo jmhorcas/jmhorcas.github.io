@@ -19,3 +19,8 @@ Thumbs.db
 
 # Log files
 *.log
+
+# Python virtual environment
+env/
+.venv/
+__pycache__/

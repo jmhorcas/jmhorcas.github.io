@@ -1,5 +1,5 @@
 ---
-layout: awards
-title: Premios
-lang: es
+layout: collection
+section: awards
+title: "Premios"
 ---

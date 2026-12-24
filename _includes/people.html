@@ -1,0 +1,21 @@
+{%- comment -%}
+  List of names, highlighting the site author. Params:
+    names:      string with the names
+    separator:  text between names (default ", ")
+    position:   true to show the position of the site author, e.g. (1/4)
+    count:      true to show the number of people, e.g. (10)
+    principals: names marked as principal investigators
+{%- endcomment -%}
+{%- assign separator = include.separator | default: ", " -%}
+{%- assign people = include.names | split: separator -%}
+{%- if include.count -%}<span class="people__count">({{ people.size }})</span> {% endif -%}
+{%- if include.position -%}
+  {%- for person in people -%}
+    {%- if person == site.author -%}<span class="people__count">({{ forloop.index }}/{{ people.size }})</span> {% endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- for person in people -%}
+  {%- if person == site.author -%}<span class="people__me">{{ person }}</span>{%- else -%}{{ person }}{%- endif -%}
+  {%- if include.principals and include.principals contains person -%}<sup>{{ site.data.i18n.ip_short[page.lang] }}</sup>{%- endif -%}
+  {%- unless forloop.last -%}, {% endunless -%}
+{%- endfor -%}

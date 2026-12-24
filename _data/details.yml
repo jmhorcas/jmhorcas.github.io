@@ -1,0 +1,67 @@
+# Fields shown, in this order, in the dialog that opens when clicking on the title of an item.
+#   field: field of the item (empty ones are skipped)
+#   label: translation key in i18n.yml
+# How each field is printed is defined in _includes/timeline/field.html.
+# Sections without an entry here have no dialog: their titles and images link to the item website.
+# Publications have their own dialog (_includes/publications/dialog.html).
+projects:
+  - { field: title,              label: title }
+  - { field: acronym,            label: acronym }
+  - { field: identifier,         label: identifier }
+  - { field: scope,              label: scope }
+  - { field: start_date,         label: duration }
+  - { field: role,               label: role }
+  - { field: description,        label: description }
+  - { field: funds,              label: funds }
+  - { field: funding_entity,     label: funding_entity }
+  - { field: call,               label: call }
+  - { field: framework,          label: framework }
+  - { field: program,            label: program }
+  - { field: subprogram,         label: subprogram }
+  - { field: ips,                label: principal_investigators }
+  - { field: research_team,      label: research_team }
+  - { field: working_team,       label: working_team }
+  - { field: collaborating_team, label: collaborating_team }
+  - { field: website,            label: website }
+
+awards:
+  - { field: title,       label: award }
+  - { field: work,        label: awarded_work }
+  - { field: authors,     label: authors }
+  - { field: entity,      label: awarded_by }
+  - { field: date,        label: date }
+  - { field: address,     label: location }
+  - { field: description, label: description }
+  - { field: doi,         label: DOI }
+  - { field: handle,      label: Handle }
+
+community_service:
+  - { field: title,   label: role }
+  - { field: venue,   label: conference }
+  - { field: date,    label: date }
+  - { field: address, label: location }
+  - { field: website, label: website }
+
+supervision:
+  - { field: title,       label: title }
+  - { field: type,        label: type }
+  - { field: status,      label: status }
+  - { field: author,      label: student }
+  - { field: supervisors, label: supervisors }
+  - { field: entity,      label: institutions }
+  - { field: program,     label: studies }
+  - { field: date,        label: date }
+  - { field: calification, label: calification }
+  - { field: doi,         label: DOI }
+
+education:
+  - { field: title,        label: title }
+  - { field: type,         label: type }
+  - { field: entity,       label: institutions }
+  - { field: program,      label: program }
+  - { field: date,         label: date }
+  - { field: hours,        label: hours }
+  - { field: calification, label: calification }
+  - { field: work,         label: work }
+  - { field: description,  label: description }
+  - { field: doi,          label: DOI }

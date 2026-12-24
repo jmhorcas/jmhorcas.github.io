@@ -1,0 +1,52 @@
+# Filters shown above each timeline, keyed by section.
+# Each section has one or more groups of options:
+#   parent: the group is only shown while that value is selected (omit for the main group)
+#   value:  category token computed in _includes/timeline/categories.html
+#   label:  translation key in i18n.yml
+#   dot:    true -> show the category colour (defined in _sass/components/_categories.scss)
+# Options without any matching item are hidden automatically.
+projects:
+  - options:
+      - { value: international, label: internationals, dot: true }
+      - { value: national,      label: nationals,      dot: true }
+      - { value: regional,      label: regionals,      dot: true }
+
+supervision:
+  - options:
+      - { value: phd, label: theses, dot: true }
+      - { value: tfm, label: tfms,   dot: true }
+      - { value: tfg, label: tfgs,   dot: true }
+
+education:
+  - options:
+      - { value: higher_education, label: higher_education,  dot: true }
+      - { value: technical_course, label: technical_courses, dot: true }
+      - { value: training_course,  label: training_courses,  dot: true }
+      - { value: seminar,          label: seminars,          dot: true }
+
+publications:
+  - options:
+      - { value: journal,    label: journals,    dot: true }
+      - { value: conference, label: conferences, dot: true }
+      - { value: other,      label: others,      dot: true }
+  - parent: conference
+    options:
+      - { value: international-conference, label: internationals, dot: true }
+      - { value: workshop,                 label: workshops,      dot: true }
+      - { value: national-conference,      label: nationals,      dot: true }
+  - parent: international-conference
+    options:
+      - { value: international-conference-main,          label: main_track }
+      - { value: international-conference-short,         label: short_paper }
+      - { value: international-conference-industrial,    label: industrial }
+      - { value: international-conference-tool,          label: tool_track }
+      - { value: international-conference-tutorial,      label: tutorial }
+      - { value: international-conference-phd-symposium, label: phd_symposium }
+  - parent: national-conference
+    options:
+      - { value: national-conference-main,          label: main_track }
+      - { value: national-conference-short,         label: short_paper }
+      - { value: national-conference-industrial,    label: industrial }
+      - { value: national-conference-tool,          label: tool_track }
+      - { value: national-conference-tutorial,      label: tutorial }
+      - { value: national-conference-phd-symposium, label: phd_symposium }

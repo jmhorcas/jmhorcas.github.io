@@ -1,0 +1,18 @@
+# Single source of truth for the site sections.
+# Used by the header menu (_includes/header.html) and the home cards (_layouts/home.html).
+#   key:     translation key in i18n.yml
+#   path:    URL without language prefix
+#   icon:    symbol id in assets/img/icons.svg
+#   primary: true  -> always visible on desktop; otherwise inside the "More" dropdown
+#   menu:    false -> only shown as a card on the home page
+- { key: home,              path: /,                   icon: house,          primary: true }
+- { key: resume,            path: /resume/,            icon: file-text,      primary: true }
+- { key: publications,      path: /publications/,      icon: library,        primary: true }
+- { key: awards,            path: /awards/,            icon: trophy,         primary: true }
+- { key: projects,          path: /projects/,          icon: rocket,         primary: true }
+- { key: community_service, path: /community_service/, icon: handshake }
+- { key: software,          path: /software/,          icon: code }
+- { key: media,             path: /media/,             icon: megaphone }
+- { key: supervision,       path: /supervision/,       icon: presentation }
+- { key: education,         path: /education/,         icon: graduation-cap }
+- { key: thesis,            path: /thesis/,            icon: book-open,      menu: false }

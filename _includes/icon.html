@@ -1,0 +1,8 @@
+{%- comment -%}
+  Icon from the SVG sprite. Params:
+    name:  symbol id in assets/img/icons.svg
+    label: optional tooltip and accessible name (key of _data/i18n.yml, or literal text)
+{%- endcomment -%}
+{%- if include.label -%}{%- assign icon_label = site.data.i18n[include.label][page.lang] | default: include.label -%}{%- else -%}{%- assign icon_label = nil -%}{%- endif -%}
+<span class="icon"{% if icon_label %} title="{{ icon_label }}"{% endif %}><svg aria-hidden="true" focusable="false"><use href="{{ '/assets/img/icons.svg' | relative_url }}#{{ include.name }}"></use></svg>{% if icon_label %}<span class="visually-hidden">{{ icon_label }}: </span>{% endif %}</span>
+{%- comment -%} no trailing newline {%- endcomment -%}

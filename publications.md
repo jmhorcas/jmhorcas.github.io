@@ -1,6 +1,7 @@
 ---
-layout: publications
-title: Publications
-lang: en
+layout: collection
+section: publications
+title: "Publications"
 permalink: /publications/
 ---
+{% include publications/bibtexviz.html %}

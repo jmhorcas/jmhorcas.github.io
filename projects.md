@@ -1,6 +1,6 @@
 ---
-layout: projects
+layout: collection
+section: projects
 title: "Projects"
-lang: en
 permalink: /projects/
 ---

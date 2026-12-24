@@ -1,0 +1,34 @@
+---
+layout: default
+raw: true
+---
+{% assign t = site.data.i18n %}
+{% include publications/stats.html %}
+<div class="hero prose">
+{{ content }}
+{% include social_links.html %}
+</div>
+
+<dl class="stats">
+  <div class="stats__item"><dt>{{ t.publications[page.lang] }}</dt><dd>{{ total_pubs }}</dd></div>
+  <div class="stats__item"><dt>{{ t.citations[page.lang] }}</dt><dd>{{ site.scholar.citations }}</dd></div>
+  <div class="stats__item"><dt>{{ t.h_index[page.lang] }}</dt><dd>{{ site.scholar.h_index }}</dd></div>
+  <div class="stats__item"><dt>{{ t.projects[page.lang] }}</dt><dd>{{ projects_count }}</dd></div>
+  <div class="stats__item"><dt>{{ t.awards[page.lang] }}</dt><dd>{{ site.awards | size }}</dd></div>
+</dl>
+
+<section aria-labelledby="explore">
+  <h2 class="section-title" id="explore">{{ t.explore_work[page.lang] }}</h2>
+  <ul class="card-grid">
+    {% for section in site.data.navigation %}
+      {% if section.key == "home" %}{% continue %}{% endif %}
+      {% assign card_url = section.path %}
+      {% if page.lang == "es" %}{% assign card_url = card_url | prepend: "/es" %}{% endif %}
+      <li><a class="card" href="{{ card_url | relative_url }}">
+        <span class="card__icon">{% include icon.html name=section.icon %}</span>
+        <span class="card__title">{{ t[section.key][page.lang] }}</span>
+        <span class="card__arrow">{% include icon.html name="arrow-right" %}</span>
+      </a></li>
+    {% endfor %}
+  </ul>
+</section>

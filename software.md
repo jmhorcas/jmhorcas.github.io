@@ -1,6 +1,6 @@
 ---
-layout: software
+layout: collection
+section: software
 title: "Software & Technology Transfer"
-lang: en
 permalink: /software/
 ---

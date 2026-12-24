@@ -1,0 +1,4 @@
+{%- comment -%} Link to a DOI. Params: value, a bare DOI (10.xxxx/...) or a full URL {%- endcomment -%}
+{%- assign doi_url = include.value -%}
+{%- unless doi_url contains "://" -%}{%- assign doi_url = doi_url | prepend: "https://doi.org/" -%}{%- endunless -%}
+<a href="{{ doi_url }}" target="_blank" rel="noopener">{{ include.value | remove_first: "https://doi.org/" }}</a>

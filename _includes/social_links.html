@@ -1,0 +1,6 @@
+<ul class="social-links">
+  {%- for profile in site.data.social %}
+  {%- assign social_icon = profile.icon | default: "external-link" %}
+  <li><a href="{{ profile.url }}" target="_blank" rel="me noopener">{% include icon.html name=social_icon %}{{ profile.name }}</a></li>
+  {%- endfor %}
+</ul>
