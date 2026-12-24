@@ -1,10 +1,14 @@
-name: Convert BibTeX to JSON
+name: Update publications data
 on:
   push:
     branches: [main]
     paths:
       - 'assets/bib/publications.bib'
       - 'scripts/bib_to_json.py'
+      - 'scripts/update_metrics.py'
+  schedule:
+    - cron: '17 4 * * 1' # every Monday, to refresh the citations
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,10 +23,13 @@ jobs:
           python-version: '3.x'
       - run: pip install -r scripts/requirements.txt
       - run: python scripts/bib_to_json.py
+      - run: python scripts/update_metrics.py
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }} # optional
       - name: Commit and push if changed
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add _data/publications.json
-          git commit -m "Update publications data from bibtex" || exit 0
+          git add _data/publications.json _data/publication_metrics.json
+          git commit -m "Update publications data" || exit 0
           git push

@@ -2,11 +2,18 @@
 {% assign t = site.data.i18n %}
 {% assign pub = include.pub %}
 {% assign labels = site.data.publication_labels[page.lang] %}
-{% assign fields = "title,author,journal,booktitle,volume,number,pages,year,month,address,publisher,jcr,icore,calification,awards,notes,doi,handle,abstract,keywords" | split: "," %}
+{% assign fields = "title,author,journal,booktitle,volume,number,pages,year,month,address,publisher,jcr,sjr,icore,citations,calification,awards,notes,doi,handle,abstract,keywords" | split: "," %}
+{% include publications/metrics.html pub=pub %}
 {% capture dialog_body %}
     <dl class="fields">
       {% for field in fields %}
         {% assign value = pub[field] %}
+        {% case field %}
+          {% when "sjr" %}{% assign value = sjr_text %}
+          {% when "icore" %}{% assign value = icore_text %}
+          {% when "citations" %}{% assign value = citations_text %}
+        {% endcase %}
+        {% if value == "" %}{% continue %}{% endif %}
         {% unless value %}{% continue %}{% endunless %}
         {% if field == "handle" and pub.doi %}{% continue %}{% endif %}
         <dt>{{ labels[field] | default: field }}</dt>
@@ -14,6 +21,7 @@
           {%- case field -%}
             {%- when "author" -%}{%- include people.html names=value separator=" and " -%}
             {%- when "month" -%}{%- assign month_index = pub.date | date: "%-m" | minus: 1 -%}{{ t.months_long[page.lang][month_index] }}
+            {%- when "citations" -%}{{ value }} · OpenAlex
             {%- when "pages" -%}{{ value | replace: "--", "–" }}
             {%- when "doi" -%}<a href="https://doi.org/{{ value }}" target="_blank" rel="noopener">{{ value }}</a>
             {%- when "handle" -%}<a href="{{ value }}" target="_blank" rel="noopener">{{ value }}</a>

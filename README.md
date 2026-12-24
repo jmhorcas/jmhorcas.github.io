@@ -23,7 +23,7 @@ Pushing to `main` publishes the site.
 | I want to... | Do this |
 | --- | --- |
 | Add an award, project, software, course... | Create a `.md` file in `collections/_<section>/`, copying an existing one as a template |
-| Add a publication | Edit `assets/bib/publications.bib`; GitHub Actions regenerates `_data/publications.json` |
+| Add a publication | Edit `assets/bib/publications.bib`; GitHub Actions regenerates `_data/publications.json` and `_data/publication_metrics.json` |
 | Add an image | Save it in `assets/img/<section>/` and run `scripts/optimize_images.sh` (needs ImageMagick) |
 | Change a text of the interface | `_data/i18n.yml` |
 | Change the menu or the home cards | `_data/navigation.yml` |
@@ -68,7 +68,23 @@ The complete list of supported fields is in `_includes/timeline/item.html`.
 ```bash
 python3 -m venv env && env/bin/pip install -r scripts/requirements.txt
 env/bin/python scripts/bib_to_json.py
+env/bin/python scripts/update_metrics.py
 ```
+
+### Rankings and citations
+
+| Data | Source |
+| --- | --- |
+| JCR | `jcr` field of `assets/bib/publications.bib`, starting with the quartile: `{Q1 (9/131) Category}` |
+| SJR and ICORE | Data files published by [BibTexViz](https://bibtexviz.github.io) (automatic) |
+| Citations | [OpenAlex](https://openalex.org), by DOI (automatic) |
+
+`scripts/update_metrics.py` writes them in `_data/publication_metrics.json`, which must not be edited by hand.
+GitHub Actions runs it when the `.bib` file changes and every Monday; it can also be run from the *Actions* tab.
+If a source fails, the previous values are kept. If OpenAlex reports that the daily limit has been reached, add a
+free API key as the repository secret `OPENALEX_API_KEY`.
+
+The total citations and h-index of the home page are those of Google Scholar (`scholar` in `_config.yml`).
 
 ## Structure
 

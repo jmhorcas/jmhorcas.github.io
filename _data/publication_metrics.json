@@ -1,0 +1,592 @@
+{
+  "Ayala2016_ModelsRuntimeAgentsIoT": {
+    "icore": {
+      "rank": "B",
+      "edition": "ERA2010"
+    },
+    "citations": {
+      "total": 14,
+      "external": 11
+    }
+  },
+  "Ayala2018_MDEvolutionABHome": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2018"
+    },
+    "citations": {
+      "total": 2,
+      "external": 1
+    }
+  },
+  "Ayala2019_GoalDrivenSPLEvolvingMASs": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "1.754",
+      "categories": "Artificial Intelligence (Q1); Information Systems and Management (Q1); Management Information Systems (Q1); Software (Q1)",
+      "edition": 2019
+    },
+    "citations": {
+      "total": 31,
+      "external": 27
+    }
+  },
+  "Burgueno2023_UncertaintySubjectiveLogic": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    "citations": {
+      "total": 2,
+      "external": 0
+    }
+  },
+  "Canete2020_AndroidAdaptationEngines": {
+    "sjr": {
+      "quartile": "Q2",
+      "value": "0.606",
+      "categories": "Computer Science Applications (Q2); Information Systems (Q2); Software (Q2)",
+      "edition": 2020
+    },
+    "citations": {
+      "total": 28,
+      "external": 24
+    }
+  },
+  "FernandezAmoros2024_PragmaticRandomSamplingLinuxKernel": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    "citations": {
+      "total": 8,
+      "external": 6
+    }
+  },
+  "FernandezAmoros2025_RandconfigPlus": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "0.950",
+      "categories": "Hardware and Architecture (Q1); Information Systems (Q1); Software (Q1)",
+      "edition": 2025
+    },
+    "citations": {
+      "total": 7,
+      "external": 3
+    }
+  },
+  "Flores2025_KubernetesFM": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    "citations": {
+      "total": 3,
+      "external": 0
+    }
+  },
+  "Galindo2023_Flama": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    "citations": {
+      "total": 60,
+      "external": 21
+    }
+  },
+  "Galindo2024_OpenScienceTutorial": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    "citations": {
+      "total": 3,
+      "external": 0
+    }
+  },
+  "Horas2014_InjectingQAsCVL": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2014"
+    },
+    "citations": {
+      "total": 5,
+      "external": 2
+    }
+  },
+  "Horcas2013_VariabilityDependencyModelingQAs": {
+    "icore": {
+      "rank": "C",
+      "edition": "CORE2013"
+    },
+    "citations": {
+      "total": 4,
+      "external": 1
+    }
+  },
+  "Horcas2014_AOMTWeavingSecurityCVL": {
+    "citations": {
+      "total": 11,
+      "external": 7
+    }
+  },
+  "Horcas2014_ClosingGapSecurityPolicies": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2014"
+    },
+    "citations": {
+      "total": 6,
+      "external": 4
+    }
+  },
+  "Horcas2014_DynamicSecurityPolicies": {
+    "icore": {
+      "rank": "A",
+      "edition": "CORE2014"
+    },
+    "citations": {
+      "total": 6,
+      "external": 4
+    }
+  },
+  "Horcas2015_DynamicSecurityPolicies": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2014"
+    },
+    "citations": {
+      "total": 1,
+      "external": 1
+    }
+  },
+  "Horcas2016_ContractualInterfacesFQAsOperationalizations": {
+    "citations": {
+      "total": 2,
+      "external": 1
+    }
+  },
+  "Horcas2016_DynamicReconfigurationQAs": {
+    "citations": {
+      "total": 2,
+      "external": 2
+    }
+  },
+  "Horcas2016_DynamicSecurityPolicies": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "0.815",
+      "categories": "Computer Science (miscellaneous) (Q1); Law (Q1)",
+      "edition": 2016
+    },
+    "citations": {
+      "total": 9,
+      "external": 7
+    }
+  },
+  "Horcas2016_PLAEvolutionMultiTenants": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2014"
+    },
+    "citations": {
+      "total": 14,
+      "external": 7
+    }
+  },
+  "Horcas2016_SecurityProperties": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2014"
+    },
+    "citations": {
+      "total": 2,
+      "external": 1
+    }
+  },
+  "Horcas2016_WeavingFQAsSPLProcess": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "0.617",
+      "categories": "Hardware and Architecture (Q1); Information Systems (Q2); Software (Q2)",
+      "edition": 2016
+    },
+    "citations": {
+      "total": 34,
+      "external": 18
+    }
+  },
+  "Horcas2017_GreenConfigurations": {
+    "citations": {
+      "total": 6,
+      "external": 5
+    }
+  },
+  "Horcas2017_HADASApproach": {
+    "citations": {
+      "total": 4,
+      "external": 3
+    }
+  },
+  "Horcas2017_vEXgine": {
+    "citations": {
+      "total": 13,
+      "external": 4
+    }
+  },
+  "Horcas2018_AutonomousVehicles": {
+    "sjr": {
+      "quartile": "Q3",
+      "value": "0.278",
+      "categories": "Software (Q3)",
+      "edition": 2018
+    },
+    "citations": {
+      "total": 12,
+      "external": 6
+    }
+  },
+  "Horcas2018_CVLMultilanguageAnnotationsWeb": {
+    "citations": {
+      "total": 15,
+      "external": 12
+    }
+  },
+  "Horcas2018_VariabilityModelsEfficientFQAs": {
+    "sjr": {
+      "quartile": "Q2",
+      "value": "0.615",
+      "categories": "Computer Science Applications (Q2); Information Systems (Q2); Software (Q2)",
+      "edition": 2018
+    },
+    "citations": {
+      "total": 50,
+      "external": 39
+    }
+  },
+  "Horcas2019_EneryEfficiencyCPSs": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "0.847",
+      "categories": "Computer Networks and Communications (Q1); Hardware and Architecture (Q1); Software (Q1)",
+      "edition": 2019
+    },
+    "citations": {
+      "total": 35,
+      "external": 32
+    }
+  },
+  "Horcas2019_SPLEPracticalExperience": {
+    "citations": {
+      "total": 58,
+      "external": 48
+    }
+  },
+  "Horcas2020_AbstractSyntaxFMConstructs": {
+    "citations": {
+      "total": 8,
+      "external": 5
+    }
+  },
+  "Horcas2020_EvolutionCVLModels": {
+    "sjr": {
+      "quartile": "Q3",
+      "value": "0.251",
+      "categories": "Computer Science (miscellaneous) (Q3); Electrical and Electronic Engineering (Q3)",
+      "edition": 2020
+    },
+    "citations": {
+      "total": 1,
+      "external": 1
+    }
+  },
+  "Horcas2021_MCTS": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2021"
+    },
+    "citations": {
+      "total": 16,
+      "external": 14
+    }
+  },
+  "Horcas2022_CombiningMultipleGranularity": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "1.182",
+      "categories": "Computer Science Applications (Q1); Information Systems (Q1); Software (Q1)",
+      "edition": 2022
+    },
+    "citations": {
+      "total": 16,
+      "external": 11
+    }
+  },
+  "Horcas2022_DataVisualizationVariability": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2021"
+    },
+    "citations": {
+      "total": 13,
+      "external": 8
+    }
+  },
+  "Horcas2022_FMFactLabel": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2021"
+    },
+    "citations": {
+      "total": 20,
+      "external": 8
+    }
+  },
+  "Horcas2023_CPCOs": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "1.868",
+      "categories": "Software (Q1)",
+      "edition": 2023
+    },
+    "citations": {
+      "total": 30,
+      "external": 17
+    }
+  },
+  "Horcas2023_ConstraintsElimination": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    "citations": {
+      "total": 5,
+      "external": 3
+    }
+  },
+  "Horcas2023_EmpiricalAnalysisSPLTools": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "0.840",
+      "categories": "Modeling and Simulation (Q1); Software (Q2)",
+      "edition": 2023
+    },
+    "citations": {
+      "total": 56,
+      "external": 42
+    }
+  },
+  "Horcas2023_MCTS": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "1.160",
+      "categories": "Hardware and Architecture (Q1); Information Systems (Q1); Software (Q1)",
+      "edition": 2023
+    },
+    "citations": {
+      "total": 24,
+      "external": 15
+    }
+  },
+  "Horcas2023_ModularMetamodelRefactoringsSPLInteroperability": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "1.160",
+      "categories": "Hardware and Architecture (Q1); Information Systems (Q1); Software (Q1)",
+      "edition": 2023
+    },
+    "citations": {
+      "total": 16,
+      "external": 11
+    }
+  },
+  "Horcas2025_BeliefUncertainty": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "0.950",
+      "categories": "Hardware and Architecture (Q1); Information Systems (Q1); Software (Q1)",
+      "edition": 2025
+    },
+    "citations": {
+      "total": 4,
+      "external": 4
+    }
+  },
+  "Horcas2025_FMFactLabel": {
+    "sjr": {
+      "quartile": "Q3",
+      "value": "0.387",
+      "categories": "Computational Theory and Mathematics (Q3); Information Systems (Q3); Modeling and Simulation (Q3); Software (Q3)",
+      "edition": 2025
+    },
+    "citations": {
+      "total": 9,
+      "external": 2
+    }
+  },
+  "Horcas2025_FMSans": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "0.950",
+      "categories": "Hardware and Architecture (Q1); Information Systems (Q1); Software (Q1)",
+      "edition": 2025
+    },
+    "citations": {
+      "total": 6,
+      "external": 5
+    }
+  },
+  "Horcas2025_KubernetesFM": {
+    "citations": {
+      "total": 11,
+      "external": 5
+    }
+  },
+  "Horcas2025_RestaurantsDomain": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    "citations": {
+      "total": 4,
+      "external": 1
+    }
+  },
+  "Horcas2025_ThirdTutorialUVL": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    "citations": {
+      "total": 4,
+      "external": 1
+    }
+  },
+  "Horcas2025_UVengine": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2023"
+    },
+    "citations": {
+      "total": 3,
+      "external": 1
+    }
+  },
+  "Horcas2026_BDDDataset": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "1.907",
+      "categories": "Computer Science Applications (Q1); Education (Q1); Information Systems (Q1); Library and Information Sciences (Q1); Statistics and Probability (Q1); Statistics, Probability and Uncertainty (Q1)",
+      "edition": 2025
+    },
+    "citations": {
+      "total": 0,
+      "external": 0
+    }
+  },
+  "Horcas2026_LLMs4UVL": {
+    "citations": {
+      "total": 0,
+      "external": 0
+    }
+  },
+  "Horcas2026_SMT": {
+    "citations": {
+      "total": 0,
+      "external": 0
+    }
+  },
+  "Horcas2026_UVLHighlight": {
+    "citations": {
+      "total": 0,
+      "external": 0
+    }
+  },
+  "Horcas2027_ExpressiveUVLRestaurants": {
+    "sjr": {
+      "quartile": "Q2",
+      "value": "0.660",
+      "categories": "Modeling and Simulation (Q2); Software (Q2)",
+      "edition": 2025
+    },
+    "citations": {
+      "total": 0,
+      "external": 0
+    }
+  },
+  "Martinez2022_Acapulco": {
+    "icore": {
+      "rank": "B",
+      "edition": "CORE2021"
+    },
+    "citations": {
+      "total": 7,
+      "external": 5
+    }
+  },
+  "Pinto2013_TutorialSecurityAOP": {
+    "icore": {
+      "rank": "C",
+      "edition": "CORE2013"
+    },
+    "citations": {
+      "total": 2,
+      "external": 1
+    }
+  },
+  "Pinto2015_DynamicReconfigurationSecurityPoliciesSensorNetworks": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "0.647",
+      "categories": "Electrical and Electronic Engineering (Q1); Analytical Chemistry (Q2); Atomic and Molecular Physics, and Optics (Q2); Instrumentation (Q2); Medicine (miscellaneous) (Q2); Biochemistry (Q3)",
+      "edition": 2015
+    },
+    "citations": {
+      "total": 17,
+      "external": 13
+    }
+  },
+  "RomeroOrganvidez2021_FMRepo": {
+    "citations": {
+      "total": 9,
+      "external": 4
+    }
+  },
+  "RomeroOrganvidez2022_VariabilityDataMigrationTool": {
+    "citations": {
+      "total": 2,
+      "external": 1
+    }
+  },
+  "RomeroOrganvidez2024_DataTransformationVariability": {
+    "citations": {
+      "total": 9,
+      "external": 3
+    }
+  },
+  "RomeroOrganvidez2024_DataVisualizationSPL": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "0.975",
+      "categories": "Hardware and Architecture (Q1); Information Systems (Q1); Software (Q1)",
+      "edition": 2024
+    },
+    "citations": {
+      "total": 18,
+      "external": 12
+    }
+  },
+  "RomeroOrganvidez2024_UVLHub": {
+    "sjr": {
+      "quartile": "Q1",
+      "value": "0.975",
+      "categories": "Hardware and Architecture (Q1); Information Systems (Q1); Software (Q1)",
+      "edition": 2024
+    },
+    "citations": {
+      "total": 38,
+      "external": 13
+    }
+  }
+}

@@ -16,7 +16,9 @@ en:
   keywords: Keywords
   awards: Awards
   jcr: JCR
+  sjr: SJR
   icore: ICORE
+  citations: Citations
   calification: Classification
 
 es:
@@ -37,5 +39,7 @@ es:
   keywords: Palabras clave
   awards: Premios
   jcr: JCR
+  sjr: SJR
   icore: ICORE
+  citations: Citas
   calification: Clasificación

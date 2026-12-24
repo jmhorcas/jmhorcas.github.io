@@ -8,7 +8,11 @@
 {% assign section = include.section %}
 {% include timeline/categories.html item=item section=section %}
 {% capture title %}{% include localized.html value=item.title %}{% endcapture %}
-{% if section == "publications" %}{% capture title %}{% include publications/text.html value=title %}{% endcapture %}{% endif %}
+{% assign ranking_short = "" %}{% assign citations_short = "" %}
+{% if section == "publications" %}
+  {% capture title %}{% include publications/text.html value=title %}{% endcapture %}
+  {% include publications/metrics.html pub=item %}
+{% endif %}
 {% assign title = title | strip %}
 {% capture heading %}{% if item.identifier %}{{ item.acronym }} ({{ item.identifier }}){% else %}{{ item.acronym }} {{ title }}{% endif %}{% endcapture %}
 {% assign heading = heading | strip %}
@@ -30,13 +34,15 @@
         {% if item.icon %}<span class="entry__emoji" aria-hidden="true">{{ item.icon }}</span>{% endif %}
         {% if dialog_id %}<button type="button" data-open-dialog="{{ dialog_id }}">{{ heading }}</button>{% elsif title_url %}<a href="{{ title_url }}" target="_blank" rel="noopener">{{ heading }}</a>{% else %}{{ heading }}{% endif %}
       </h3>
-      {% if item.start_date or item.calification or item.hours or item.status or section == "community_service" %}
+      {% if item.start_date or item.calification or item.hours or item.status or section == "community_service" or ranking_short != "" or citations_short != "" %}
       <div class="entry__facts">
         {% if item.status %}<span class="badge badge--warning">{% include icon.html name="triangle-alert" label="status" %}{% include localized.html value=item.status %}</span>{% endif %}
         {% if item.start_date %}<span>{% include icon.html name="calendar" label="duration" %}{% include date.html value=item.start_date day=true %} – {% if item.end_date %}{% include date.html value=item.end_date day=true %}{% else %}{{ t.present[lang] }}{% endif %} ({% include duration.html start=item.start_date end=item.end_date %})</span>{% endif %}
         {% if section == "community_service" %}<span>{% include icon.html name="calendar" label="date" %}{% include date.html value=item.date %}{% if item.address %} · {% include localized.html value=item.address %}{% endif %}</span>{% endif %}
         {% if item.calification %}<span>{% include icon.html name="graduation-cap" label="calification" %}{% include localized.html value=item.calification %}</span>{% endif %}
         {% if item.hours %}<span>{% include icon.html name="clock" label="hours" %}{{ item.hours }} {{ t.hours_abrv[lang] }}</span>{% endif %}
+        {% if ranking_short != "" %}<span>{% include icon.html name="award" label="ranking" %}{{ ranking_short }}</span>{% endif %}
+        {% if citations_short != "" %}<span>{% include icon.html name="quote" label="citations" %}{{ citations_short }}</span>{% endif %}
       </div>
       {% endif %}
     </div>
@@ -85,6 +91,12 @@
       {% if item.document %}<li>{% include icon.html name="download" %}<a href="{{ item.document | relative_url }}" target="_blank" rel="noopener" download>{% if item.document_label %}{% include localized.html value=item.document_label %}{% else %}{{ t.download_document[lang] }}{% endif %} ({{ item.document | split: "." | last | upcase }})</a></li>{% endif %}
       {% if item.website %}<li>{% include icon.html name="external-link" label="website" %}<a href="{{ item.website }}" target="_blank" rel="noopener">{{ item.website | remove_first: "https://" | remove_first: "http://" }}</a></li>{% endif %}
       {% if item.register %}<li>{% include icon.html name="tag" label="registered" %}{{ item.register }}</li>{% endif %}
+      {% if section == "publications" %}
+        {% if jcr_text != "" %}<li>{% include icon.html name="award" label="ranking" %}JCR: {{ jcr_text }}</li>{% endif %}
+        {% if sjr_text != "" %}<li>{% include icon.html name="award" label="ranking" %}SJR: {{ sjr_text }}</li>{% endif %}
+        {% if icore_text != "" %}<li>{% include icon.html name="award" label="ranking" %}ICORE: {{ icore_text }}</li>{% endif %}
+        {% if citations_short != "" %}<li>{% include icon.html name="quote" label="citations" %}{{ citations_text }} · OpenAlex</li>{% endif %}
+      {% endif %}
       {% if section == "publications" and item.awards %}<li>{% include icon.html name="trophy" label="awards" %}<strong>{{ item.awards }}</strong></li>{% endif %}
     </ul>
     {% if item.description and item.description != "" %}<p class="entry__description">{% include localized.html value=item.description %}</p>{% endif %}

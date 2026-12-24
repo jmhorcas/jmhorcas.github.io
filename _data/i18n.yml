@@ -236,6 +236,24 @@ enlarge_image:
 citations:
   en: "Citations"
   es: "Citas"
+cited_once:
+  en: "citation"
+  es: "cita"
+cited_times:
+  en: "citations"
+  es: "citas"
+without_self_citations:
+  en: "without self-citations"
+  es: "sin autocitas"
+ranking:
+  en: "Ranking"
+  es: "Ranking"
+edition:
+  en: "edition"
+  es: "edición"
+metrics_sources:
+  en: "Sources: JCR quartiles from Journal Citation Reports (Clarivate); SJR from SCImago, (n.d.). SJR — SCImago Journal & Country Rank [Portal], retrieved December 24, 2026; conferences from the ICORE/CORE rankings; citations from OpenAlex."
+  es: "Fuentes: cuartiles JCR de Journal Citation Reports (Clarivate); SJR de SCImago, (s.f.). SJR — SCImago Journal & Country Rank [Portal], consultado el 24 de diciembre de 2026; congresos de los rankings ICORE/CORE; citas de OpenAlex."
 h_index:
   en: "h-index"
   es: "Índice h"

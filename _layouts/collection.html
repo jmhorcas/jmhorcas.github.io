@@ -17,4 +17,5 @@ raw: true
 {{ content }}
 {% include timeline/filters.html section=page.section %}
 {% include timeline/timeline.html items=items section=page.section %}
+{% if page.section == "publications" %}<p class="timeline-sources">{{ site.data.i18n.metrics_sources[page.lang] | replace: "SCImago,", '<a href="https://www.scimagojr.com" target="_blank" rel="noopener">SCImago</a>,' }}</p>{% endif %}
 <script type="module" src="{{ '/assets/js/timeline.js' | relative_url }}"></script>
