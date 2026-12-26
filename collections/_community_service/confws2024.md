@@ -1,5 +1,5 @@
 ---
-title: "Workshop Co-Chair"
+title: "General Co-Chair"
 date: 2024-09-02 
 venue: 26th International Workshop on Configuration (ConfWS 2024)
 address: 

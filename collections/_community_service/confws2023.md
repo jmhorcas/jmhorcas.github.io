@@ -1,5 +1,5 @@
 ---
-title: "Workshop Co-Chair & Local Organizer"
+title: "General Co-Chair & Local Organizer"
 date: 2023-09-06 
 venue: 25th International Workshop on Configuration (ConfWS 2023)
 address: 
