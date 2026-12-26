@@ -8,4 +8,5 @@ type: higher_education
 calification: "Sobresaliente «Cum Laude»"
 work: "Thesis: «WeaFQAs: A Software Product Line approach for customizing and weaving efficient Functional Quality Attributes»."
 doi: "http://hdl.handle.net/10630/17231"
+document: /assets/docs/Horcas2019_thesis.pdf
 ---

@@ -10,7 +10,7 @@ address:
   es: Málaga, España
 icon: 📃🏆
 handle: https://hdl.handle.net/10630/17231
-document: /assets/docs/media/Horcas2018_thesis.pdf
+document: /assets/docs/Horcas2018_thesis.pdf
 document_label:
   en: Download thesis
   es: Descargar tesis
