@@ -199,6 +199,18 @@ seminars:
 thesis:
   en: "PhD Thesis"
   es: "Tesis Doctoral"
+organization:
+  en: "Organization"
+  es: "Organización"
+program_committees:
+  en: "Program Committees"
+  es: "Comités de programa"
+reviewer:
+  en: "Reviewer"
+  es: "Revisor"
+proceedings:
+  en: "Proceedings"
+  es: "Actas"
 # Interface
 skip_to_content:
   en: "Skip to content"

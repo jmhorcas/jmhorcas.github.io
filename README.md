@@ -55,6 +55,25 @@ images:
 
 The complete list of supported fields is in `_includes/timeline/item.html`.
 
+### Community service
+
+The `type` of each item in `collections/_community_service/` decides its subsection (the file prefix is only for order):
+
+| `type` | Subsection | File name | Fields |
+| --- | --- | --- | --- |
+| (none) | Organization | `org_<event>_<role>.md` | `title` (the role), `date`, `venue`, `address`, `website` |
+| `program_committee` | Program Committees | `pc_<event>.md` | `title` (acronym and year), `date`, `venue`, `role` (with the track), `website` |
+| `reviewer` | Reviewer (conferences) | `reviewer_conf_<event>.md` | The same as `program_committee` |
+| `reviewer` | Reviewer (journals) | `reviewer_journal_<name><year>.md`, one per year | `title`, `role`, `entity` (publisher), `date` (only the year is shown), `website` |
+
+Organization and Program Committees also accept `proceedings`: a URL or, if there are several volumes, a list:
+
+```yaml
+proceedings:
+  - { label: { en: Volume A, es: Volumen A }, url: "https://doi.org/10.1145/3744915" }
+  - { label: { en: Volume B, es: Volumen B }, url: "https://doi.org/10.1145/3748269" }
+```
+
 ### Add a new section
 
 1. Declare the collection in `_config.yml` and create `collections/_<section>/`.

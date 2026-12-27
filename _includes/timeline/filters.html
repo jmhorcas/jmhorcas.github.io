@@ -6,14 +6,16 @@
   {% for group in groups %}
   <fieldset class="filter-group{% if group.parent %} filter-group--child{% endif %}"{% if group.parent %} data-parent="{{ group.parent }}" hidden{% endif %}>
     <legend class="visually-hidden">{{ t.filter_by[page.lang] }}</legend>
+    {% unless group.all == false %}
     <label class="filter">
       <input type="radio" name="filter-{{ forloop.index }}" value="{{ group.parent | default: 'all' }}" checked>
       <span class="filter__label">{{ t.all[page.lang] }} <span class="filter__count"></span></span>
     </label>
+    {% endunless %}
     {% assign group_name = forloop.index %}
     {% for option in group.options %}
     <label class="filter">
-      <input type="radio" name="filter-{{ group_name }}" value="{{ option.value }}">
+      <input type="radio" name="filter-{{ group_name }}" value="{{ option.value }}"{% if group.all == false and forloop.first %} checked{% endif %}>
       <span class="filter__label">{% if option.dot %}<span class="dot cat-{{ option.value }}"></span>{% endif %}{{ t[option.label][page.lang] }} <span class="filter__count"></span></span>
     </label>
     {% endfor %}

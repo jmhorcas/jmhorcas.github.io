@@ -16,7 +16,10 @@ $categories: (
     higher_education: "slate",
     technical_course: "green",
     training_course: "blue",
-    seminar: "yellow"
+    seminar: "yellow",
+    organization: "pink",
+    program_committee: "blue",
+    reviewer: "green"
 );
 
 @each $category, $color in $categories {

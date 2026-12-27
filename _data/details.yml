@@ -41,6 +41,7 @@ community_service:
   - { field: date,    label: date }
   - { field: address, label: location }
   - { field: website, label: website }
+  - { field: proceedings, label: proceedings }
 
 supervision:
   - { field: title,       label: title }

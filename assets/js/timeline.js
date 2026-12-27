@@ -37,6 +37,24 @@ function applyFilters() {
     document.querySelectorAll('.timeline__year').forEach((year) => {
         year.hidden = !year.querySelector('.entry:not([hidden])');
     });
+    return selected;
+}
+
+// The selected filter is kept in the URL (#reviewer), so it can be shared and survives a change of language
+function saveFilter(selected) {
+    const isDefault = selected === filterGroups[0].querySelector('input').value;
+    const hash = isDefault ? '' : `#${selected}`;
+    history.replaceState(history.state, '', location.pathname + location.search + hash);
+    document.querySelector('.site-header a[hreflang]').hash = hash;
+}
+
+function selectFilter(value) {
+    // The "All" option of a child group has the value of its parent: skip it
+    const group = filterGroups.find(({ dataset, elements }) =>
+        dataset.parent !== value && [...elements].some((input) => input.value === value));
+    if (!group) return;
+    if (group.dataset.parent) selectFilter(group.dataset.parent);
+    [...group.elements].find((input) => input.value === value).checked = true;
 }
 
 if (filterGroups.length > 0) {
@@ -45,8 +63,9 @@ if (filterGroups.length > 0) {
         filter.querySelector('.filter__count').textContent = count;
         filter.hidden = count === 0;
     });
-    document.getElementById('filters').addEventListener('change', applyFilters);
-    applyFilters(); // the browser may restore a previous selection
+    document.getElementById('filters').addEventListener('change', () => saveFilter(applyFilters()));
+    selectFilter(location.hash.slice(1));
+    saveFilter(applyFilters()); // the browser may restore a previous selection
 }
 
 // ---------- Toast ----------

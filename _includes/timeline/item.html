@@ -21,6 +21,8 @@
 {% assign title_url = nil %}
 {% if section == "publications" %}
   {% assign dialog_id = item.ID | prepend: "pub-" %}
+{% elsif section == "community_service" and kind != "organization" %}
+  {% assign title_url = item.website %}
 {% elsif site.data.details[section] %}
   {% assign dialog_id = item.path | split: "/" | last | remove: ".md" | prepend: "item-" %}
 {% else %}
@@ -34,11 +36,11 @@
         {% if item.icon %}<span class="entry__emoji" aria-hidden="true">{{ item.icon }}</span>{% endif %}
         {% if dialog_id %}<button type="button" data-open-dialog="{{ dialog_id }}">{{ heading }}</button>{% elsif title_url %}<a href="{{ title_url }}" target="_blank" rel="noopener">{{ heading }}</a>{% else %}{{ heading }}{% endif %}
       </h3>
-      {% if item.start_date or item.calification or item.hours or item.status or section == "community_service" or ranking_short != "" or citations_short != "" %}
+      {% if item.start_date or item.calification or item.hours or item.status or dialog_id and section == "community_service" or ranking_short != "" or citations_short != "" %}
       <div class="entry__facts">
         {% if item.status %}<span class="badge badge--warning">{% include icon.html name="triangle-alert" label="status" %}{% include localized.html value=item.status %}</span>{% endif %}
         {% if item.start_date %}<span>{% include icon.html name="calendar" label="duration" %}{% include date.html value=item.start_date day=true %} – {% if item.end_date %}{% include date.html value=item.end_date day=true %}{% else %}{{ t.present[lang] }}{% endif %} ({% include duration.html start=item.start_date end=item.end_date %})</span>{% endif %}
-        {% if section == "community_service" %}<span>{% include icon.html name="calendar" label="date" %}{% include date.html value=item.date %}{% if item.address %} · {% include localized.html value=item.address %}{% endif %}</span>{% endif %}
+        {% if dialog_id and section == "community_service" %}<span>{% include icon.html name="calendar" label="date" %}{% include date.html value=item.date %}{% if item.address %} · {% include localized.html value=item.address %}{% endif %}</span>{% endif %}
         {% if item.calification %}<span>{% include icon.html name="graduation-cap" label="calification" %}{% include localized.html value=item.calification %}</span>{% endif %}
         {% if item.hours %}<span>{% include icon.html name="clock" label="hours" %}{{ item.hours }} {{ t.hours_abrv[lang] }}</span>{% endif %}
         {% if ranking_short != "" %}<span>{% include icon.html name="award" label="ranking" %}{{ ranking_short }}</span>{% endif %}
@@ -90,6 +92,7 @@
       {% endif %}
       {% if item.document %}<li>{% include icon.html name="download" %}<a href="{{ item.document | relative_url }}" target="_blank" rel="noopener" download>{% if item.document_label %}{% include localized.html value=item.document_label %}{% else %}{{ t.download_document[lang] }}{% endif %} ({{ item.document | split: "." | last | upcase }})</a></li>{% endif %}
       {% if item.website %}<li>{% include icon.html name="external-link" label="website" %}<a href="{{ item.website }}" target="_blank" rel="noopener">{{ item.website | remove_first: "https://" | remove_first: "http://" }}</a></li>{% endif %}
+      {% if item.proceedings %}<li>{% include icon.html name="library" label="proceedings" %}{% include timeline/proceedings.html value=item.proceedings %}</li>{% endif %}
       {% if item.register %}<li>{% include icon.html name="tag" label="registered" %}{{ item.register }}</li>{% endif %}
       {% if section == "publications" and item.awards %}<li>{% include icon.html name="trophy" label="awards" %}<strong>{{ item.awards }}</strong></li>{% endif %}
     </ul>

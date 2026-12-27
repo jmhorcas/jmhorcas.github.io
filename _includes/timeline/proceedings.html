@@ -1,0 +1,8 @@
+{%- comment -%} Links to the proceedings: a URL, or a list of {label, url} if there are several volumes. Params: value {%- endcomment -%}
+{%- if include.value.first -%}
+  {%- for volume in include.value -%}
+    <a href="{{ volume.url }}" target="_blank" rel="noopener">{% include localized.html value=volume.label %}</a>{% unless forloop.last %} · {% endunless %}
+  {%- endfor -%}
+{%- else -%}
+  <a href="{{ include.value }}" target="_blank" rel="noopener">{{ include.value | remove_first: "https://" }}</a>
+{%- endif -%}

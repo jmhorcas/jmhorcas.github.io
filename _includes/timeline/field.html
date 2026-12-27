@@ -12,5 +12,6 @@
   {%- when "hours" -%}{{ value }} {{ t.hours_abrv[page.lang] }}
   {%- when "doi" -%}{%- include doi_link.html value=value -%}
   {%- when "handle", "website" -%}<a href="{{ value }}" target="_blank" rel="noopener">{{ value }}</a>
+  {%- when "proceedings" -%}{%- include timeline/proceedings.html value=value -%}
   {%- else -%}{%- include localized.html value=value -%}
 {%- endcase -%}

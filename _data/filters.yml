@@ -3,6 +3,7 @@
 #   parent: the group is only shown while that value is selected (omit for the main group)
 #   value:  category token computed in _includes/timeline/categories.html
 #   label:  translation key in i18n.yml
+#   all:    false -> no "All" option; the first one is selected by default
 #   dot:    true -> show the category colour (defined in _sass/components/_categories.scss)
 # Options without any matching item are hidden automatically.
 projects:
@@ -23,6 +24,13 @@ education:
       - { value: technical_course, label: technical_courses, dot: true }
       - { value: training_course,  label: training_courses,  dot: true }
       - { value: seminar,          label: seminars,          dot: true }
+
+community_service:
+  - all: false
+    options:
+      - { value: organization,      label: organization,       dot: true }
+      - { value: program_committee, label: program_committees, dot: true }
+      - { value: reviewer,          label: reviewer,           dot: true }
 
 publications:
   - options:

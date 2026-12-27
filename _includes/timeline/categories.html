@@ -11,6 +11,9 @@
   {%- when "supervision", "education" -%}
     {%- assign kind = include.item.type -%}
     {%- assign categories = kind -%}
+  {%- when "community_service" -%}
+    {%- assign kind = include.item.type | default: "organization" -%}
+    {%- assign categories = kind -%}
   {%- when "publications" -%}
     {%- include publications/type.html pub=include.item -%}
     {%- assign kind = pub_type -%}
