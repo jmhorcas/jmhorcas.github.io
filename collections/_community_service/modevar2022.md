@@ -1,5 +1,5 @@
 ---
-title: "General Co-Chair"
+title: "Workshop Co-Chair"
 date: 2022-09-13
 venue: 5th International Workshop on Languages for Modelling Variability (MODEVAR 2022) @ SPLC 2022
 address: 
