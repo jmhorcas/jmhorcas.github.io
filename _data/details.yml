@@ -43,6 +43,23 @@ community_service:
   - { field: website, label: website }
   - { field: proceedings, label: proceedings }
 
+# Program committees and external reviews
+community_service_conference:
+  - { field: title,       label: acronym }
+  - { field: venue,       label: conference }
+  - { field: role,        label: role }
+  - { field: date,        label: date }
+  - { field: website,     label: website }
+  - { field: proceedings, label: proceedings }
+
+# Journal reviews: only the year is shown
+community_service_journal:
+  - { field: title,   label: journal }
+  - { field: entity,  label: publisher }
+  - { field: role,    label: role }
+  - { field: date,    label: review_year, format: year }
+  - { field: website, label: website }
+
 supervision:
   - { field: title,       label: title }
   - { field: type,        label: type }

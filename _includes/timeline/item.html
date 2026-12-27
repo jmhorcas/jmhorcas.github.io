@@ -21,8 +21,6 @@
 {% assign title_url = nil %}
 {% if section == "publications" %}
   {% assign dialog_id = item.ID | prepend: "pub-" %}
-{% elsif section == "community_service" and kind != "organization" %}
-  {% assign title_url = item.website %}
 {% elsif site.data.details[section] %}
   {% assign dialog_id = item.path | split: "/" | last | remove: ".md" | prepend: "item-" %}
 {% else %}
@@ -36,11 +34,11 @@
         {% if item.icon %}<span class="entry__emoji" aria-hidden="true">{{ item.icon }}</span>{% endif %}
         {% if dialog_id %}<button type="button" data-open-dialog="{{ dialog_id }}">{{ heading }}</button>{% elsif title_url %}<a href="{{ title_url }}" target="_blank" rel="noopener">{{ heading }}</a>{% else %}{{ heading }}{% endif %}
       </h3>
-      {% if item.start_date or item.calification or item.hours or item.status or dialog_id and section == "community_service" or ranking_short != "" or citations_short != "" %}
-      <div class="entry__facts">
+      {% if item.start_date or item.calification or item.hours or item.status or section == "community_service" or ranking_short != "" or citations_short != "" %}
+      <div class="entry__facts{% if kind == 'program_committee' %} entry__facts--long{% endif %}">
         {% if item.status %}<span class="badge badge--warning">{% include icon.html name="triangle-alert" label="status" %}{% include localized.html value=item.status %}</span>{% endif %}
         {% if item.start_date %}<span>{% include icon.html name="calendar" label="duration" %}{% include date.html value=item.start_date day=true %} – {% if item.end_date %}{% include date.html value=item.end_date day=true %}{% else %}{{ t.present[lang] }}{% endif %} ({% include duration.html start=item.start_date end=item.end_date %})</span>{% endif %}
-        {% if dialog_id and section == "community_service" %}<span>{% include icon.html name="calendar" label="date" %}{% include date.html value=item.date %}{% if item.address %} · {% include localized.html value=item.address %}{% endif %}</span>{% endif %}
+        {% if section == "community_service" and kind != "organization" %}{% capture role %}{% include localized.html value=item.role %}{% endcapture %}<span>{% include icon.html name="id-card" label="role" %}{{ role | replace: t.pc_member[lang], t.pc_member_short[lang] }}</span>{% elsif kind == "organization" %}<span>{% include icon.html name="calendar" label="date" %}{% include date.html value=item.date %}{% if item.address %} · {% include localized.html value=item.address %}{% endif %}</span>{% endif %}
         {% if item.calification %}<span>{% include icon.html name="graduation-cap" label="calification" %}{% include localized.html value=item.calification %}</span>{% endif %}
         {% if item.hours %}<span>{% include icon.html name="clock" label="hours" %}{{ item.hours }} {{ t.hours_abrv[lang] }}</span>{% endif %}
         {% if ranking_short != "" %}<span>{% include icon.html name="award" label="ranking" %}{{ ranking_short }}</span>{% endif %}
@@ -83,7 +81,7 @@
       {% endif %}
       {% if item.working_team and item.working_team != "" %}<li>{% include icon.html name="user-cog" label="working_team" %}{% include people.html names=item.working_team count=true %}</li>{% endif %}
       {% if item.collaborating_team and item.collaborating_team != "" %}<li>{% include icon.html name="user-cog" label="collaborating_team" %}{% include people.html names=item.collaborating_team count=true %}</li>{% endif %}
-      {% if item.role %}<li>{% include icon.html name="badge-check" label="role" %}{% include localized.html value=item.role %}</li>{% endif %}
+      {% if item.role and section != "community_service" %}<li>{% include icon.html name="id-card" label="role" %}{% include localized.html value=item.role %}</li>{% endif %}
 
       {% if item.doi %}
         <li>{% include icon.html name="link" label="DOI" %}{% include doi_link.html value=item.doi %}</li>
@@ -103,5 +101,7 @@
 {% if section == "publications" %}
   {% include publications/dialog.html pub=item %}
 {% elsif dialog_id %}
-  {% include timeline/details.html id=dialog_id item=item section=section %}
+  {% assign details_fields = section %}
+  {% if section == "community_service" and kind != "organization" %}{% if item.venue %}{% assign details_fields = "community_service_conference" %}{% else %}{% assign details_fields = "community_service_journal" %}{% endif %}{% endif %}
+  {% include timeline/details.html id=dialog_id item=item section=section fields=details_fields %}
 {% endif %}

@@ -72,6 +72,14 @@
         .icon { margin-right: 0.4rem; vertical-align: -0.2em; }
     }
 
+    // Long facts (roles with tracks): they wrap instead of the title
+    &__facts--long {
+        @media (min-width: $bp-tablet) {
+            flex: 0 1000 auto;
+            text-align: right;
+        }
+    }
+
     &__title {
         margin: 0;
         font-family: var(--font-body);

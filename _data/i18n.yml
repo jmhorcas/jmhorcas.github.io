@@ -211,6 +211,19 @@ reviewer:
 proceedings:
   en: "Proceedings"
   es: "Actas"
+publisher:
+  en: "Publisher"
+  es: "Editorial"
+review_year:
+  en: "Year"
+  es: "Año"
+# Role of the program committees: abbreviated in the timeline, complete in the dialog
+pc_member:
+  en: "Program Committee Member"
+  es: "Miembro del comité de programa"
+pc_member_short:
+  en: "PC Member"
+  es: "Miembro del PC"
 # Interface
 skip_to_content:
   en: "Skip to content"
