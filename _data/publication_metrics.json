@@ -41,6 +41,14 @@
       "external": 0
     }
   },
+  "Cambelo027_BackboneAlgorithms": {
+    "sjr": {
+      "quartile": "Q2",
+      "value": "0.660",
+      "categories": "Modeling and Simulation (Q2); Software (Q2)",
+      "edition": 2025
+    }
+  },
   "Canete2020_AndroidAdaptationEngines": {
     "sjr": {
       "quartile": "Q2",
